@@ -1,0 +1,17 @@
+{
+  "name": "genomics-agi-orchestrator",
+  "version": "1.0.0",
+  "description": "AGI Orchestrator Service for Genomics + Blockchain + Quantum + AGI Workflow",
+  "main": "agi_orchestrator.py",
+  "scripts": {
+    "start": "python agi_orchestrator.py",
+    "dev": "python agi_orchestrator.py",
+    "test": "pytest"
+  },
+  "dependencies": {
+    "socket.io-client": "^4.6.1"
+  },
+  "devDependencies": {
+    "jest": "^29.5.0"
+  }
+}

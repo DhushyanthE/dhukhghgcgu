@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontour Coin Backend Deployment Status</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .status-badge {
+            background: #4CAF50;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 1rem;
+            display: inline-block;
+            margin: 10px;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .service-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .service-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .service-icon {
+            font-size: 2rem;
+        }
+        
+        .service-status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        
+        .status-running {
+            background: #e8f5e8;
+            color: #4CAF50;
+        }
+        
+        .status-starting {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .service-details {
+            margin-top: 15px;
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+            font-size: 0.9rem;
+        }
+        
+        .detail-label {
+            color: #666;
+        }
+        
+        .detail-value {
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .service-url {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 10px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            word-break: break-all;
+        }
+        
+        .test-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            margin: 5px 5px 5px 0;
+            transition: background 0.3s ease;
+        }
+        
+        .test-btn:hover {
+            background: #5a6fd8;
+        }
+        
+        .test-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .summary-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .summary-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .refresh-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .refresh-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Kontour Coin Backend Deployment Status</h1>
+            <div class="status-badge">Full Stack Deployment Active</div>
+            <div id="last-updated">Last Updated: <span id="update-time">Loading...</span></div>
+        </div>
+        
+        <div class="summary-card">
+            <h2>📊 Deployment Summary</h2>
+            <div class="summary-stats">
+                <div class="stat-item">
+                    <div class="stat-number" id="running-count">0</div>
+                    <div class="stat-label">Running Services</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="total-count">12</div>
+                    <div class="stat-label">Total Services</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="uptime">0m</div>
+                    <div class="stat-label">Uptime</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="services-grid" id="services-grid">
+            <!-- Services will be populated by JavaScript -->
+        </div>
+    </div>
+    
+    <button class="refresh-btn" onclick="checkAllServices()" title="Refresh Status">🔄</button>
+    
+    <script>
+        const services = [
+            {
+                name: 'API Gateway',
+                icon: '🌐',
+                port: 8080,
+                url: 'http://localhost:8080',
+                healthEndpoint: '/health',
+                description: 'Central API routing and authentication'
+            },
+            {
+                name: 'Integration Service',
+                icon: '🔗',
+                port: 8010,
+                url: 'http://localhost:8010',
+                healthEndpoint: '/health',
+                description: 'Blockchain and external API integration'
+            },
+            {
+                name: 'AI Service',
+                icon: '🧠',
+                port: 8020,
+                url: 'http://localhost:8020',
+                healthEndpoint: '/health',
+                description: 'Machine learning and AI processing'
+            },
+            {
+                name: 'Real-time Service',
+                icon: '⚡',
+                port: 8030,
+                url: 'http://localhost:8030',
+                healthEndpoint: '/health',
+                description: 'WebSocket and live data streaming'
+            },
+            {
+                name: 'Workflow Orchestrator',
+                icon: '🔄',
+                port: 8000,
+                url: 'http://localhost:8000',
+                healthEndpoint: '/health',
+                description: 'Business process automation'
+            },
+            {
+                name: 'AGI Orchestrator',
+                icon: '🤖',
+                port: 8001,
+                url: 'http://localhost:8001',
+                healthEndpoint: '/health',
+                description: 'Advanced AI coordination'
+            },
+            {
+                name: 'Quantum Utilities',
+                icon: '⚛️',
+                port: 8002,
+                url: 'http://localhost:8002',
+                healthEndpoint: '/health',
+                description: 'Quantum computing integration'
+            },
+            {
+                name: 'Wallet Service',
+                icon: '💰',
+                port: 3001,
+                url: 'http://localhost:3001',
+                healthEndpoint: '/health',
+                description: 'Cryptocurrency wallet management'
+            },
+            {
+                name: 'Big Data Service',
+                icon: '📊',
+                port: 8040,
+                url: 'http://localhost:8040',
+                healthEndpoint: '/health',
+                description: 'Apache Spark data processing'
+            },
+            {
+                name: 'Neural Network Service',
+                icon: '🧠',
+                port: 8050,
+                url: 'http://localhost:8050',
+                healthEndpoint: '/health',
+                description: 'Deep learning and neural networks'
+            },
+            {
+                name: 'IoT Processing Service',
+                icon: '🌐',
+                port: 8060,
+                url: 'http://localhost:8060',
+                healthEndpoint: '/health',
+                description: 'IoT device management and data processing'
+            },
+            {
+                name: 'Agentic AI Service',
+                icon: '🤖',
+                port: 8070,
+                url: 'http://localhost:8070',
+                healthEndpoint: '/health',
+                description: 'Autonomous AI agents and coordination'
+            },
+            {
+                name: 'Real-time Service',
+                icon: '⚡',
+                port: 8035,
+                url: 'http://localhost:8035',
+                healthEndpoint: '/health',
+                description: 'WebSocket real-time data streaming'
+            }
+        ];
+        
+        let startTime = Date.now();
+        let runningServices = 0;
+        
+        function createServiceCard(service) {
+            return `
+                <div class="service-card" id="card-${service.port}">
+                    <div class="service-header">
+                        <div class="service-title">${service.icon} ${service.name}</div>
+                    </div>
+                    <div class="service-status status-starting" id="status-${service.port}">
+                        <span class="loading"></span> Checking...
+                    </div>
+                    <div class="service-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Port:</span>
+                            <span class="detail-value">${service.port}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Status:</span>
+                            <span class="detail-value" id="detail-status-${service.port}">Checking...</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Response Time:</span>
+                            <span class="detail-value" id="response-time-${service.port}">-</span>
+                        </div>
+                    </div>
+                    <div class="service-url">${service.url}${service.healthEndpoint}</div>
+                    <div>
+                        <button class="test-btn" onclick="testService(${service.port})" id="test-btn-${service.port}">
+                            Test Health
+                        </button>
+                        <button class="test-btn" onclick="openService('${service.url}')" id="open-btn-${service.port}">
+                            Open Service
+                        </button>
+                    </div>
+                    <div style="margin-top: 10px; font-size: 0.85rem; color: #666;">
+                        ${service.description}
+                    </div>
+                </div>
+            `;
+        }
+        
+        function renderServices() {
+            const grid = document.getElementById('services-grid');
+            grid.innerHTML = services.map(createServiceCard).join('');
+        }
+        
+        async function testService(port) {
+            const service = services.find(s => s.port === port);
+            const statusElement = document.getElementById(`status-${port}`);
+            const detailStatusElement = document.getElementById(`detail-status-${port}`);
+            const responseTimeElement = document.getElementById(`response-time-${port}`);
+            const testBtn = document.getElementById(`test-btn-${port}`);
+            
+            statusElement.innerHTML = '<span class="loading"></span> Testing...';
+            statusElement.className = 'service-status status-starting';
+            testBtn.disabled = true;
+            
+            const startTime = Date.now();
+            
+            try {
+                const response = await fetch(`${service.url}${service.healthEndpoint}`, {
+                    method: 'GET',
+                    mode: 'cors'
+                });
+                
+                const responseTime = Date.now() - startTime;
+                responseTimeElement.textContent = `${responseTime}ms`;
+                
+                if (response.ok) {
+                    statusElement.textContent = '✅ Running';
+                    statusElement.className = 'service-status status-running';
+                    detailStatusElement.textContent = 'Healthy';
+                    return true;
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            } catch (error) {
+                statusElement.textContent = '❌ Not Available';
+                statusElement.className = 'service-status status-error';
+                detailStatusElement.textContent = 'Error';
+                responseTimeElement.textContent = 'Timeout';
+                return false;
+            } finally {
+                testBtn.disabled = false;
+            }
+        }
+        
+        async function checkAllServices() {
+            document.getElementById('update-time').textContent = new Date().toLocaleTimeString();
+            
+            runningServices = 0;
+            const promises = services.map(async (service) => {
+                const isRunning = await testService(service.port);
+                if (isRunning) runningServices++;
+                return isRunning;
+            });
+            
+            await Promise.all(promises);
+            
+            document.getElementById('running-count').textContent = runningServices;
+            updateUptime();
+        }
+        
+        function updateUptime() {
+            const uptime = Math.floor((Date.now() - startTime) / 60000);
+            document.getElementById('uptime').textContent = `${uptime}m`;
+        }
+        
+        function openService(url) {
+            window.open(url, '_blank');
+        }
+        
+        // Initialize
+        renderServices();
+        checkAllServices();
+        
+        // Auto-refresh every 30 seconds
+        setInterval(checkAllServices, 30000);
+        
+        // Update uptime every minute
+        setInterval(updateUptime, 60000);
+    </script>
+</body>
+</html>

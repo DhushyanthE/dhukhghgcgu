@@ -1,0 +1,2419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💎 Kontour Coin - The Future of Quantum-Enhanced Cryptocurrency</title>
+    <meta name="description" content="Kontour Coin: Revolutionary cryptocurrency powered by AI agents, quantum computing, and Silicon Valley innovation. Trade, stake, and earn with the most advanced crypto platform.">
+    <meta name="keywords" content="Kontour Coin, KTR, cryptocurrency, quantum computing, AI trading, blockchain, DeFi, Silicon Valley">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kontourcoin.com/">
+    <meta property="og:title" content="Kontour Coin - Quantum-Enhanced Cryptocurrency">
+    <meta property="og:description" content="Revolutionary cryptocurrency powered by AI agents and quantum computing">
+    <meta property="og:image" content="https://kontourcoin.com/assets/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://kontourcoin.com/">
+    <meta property="twitter:title" content="Kontour Coin - Quantum-Enhanced Cryptocurrency">
+    <meta property="twitter:description" content="Revolutionary cryptocurrency powered by AI agents and quantum computing">
+    <meta property="twitter:image" content="https://kontourcoin.com/assets/twitter-image.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/socket.io-client@4.7.2/dist/socket.io.min.js"></script>
+    
+    <style>
+        :root {
+            --primary-color: #f0b90b;
+            --secondary-color: #1e2329;
+            --accent-color: #fcd535;
+            --success-color: #02c076;
+            --warning-color: #f6465d;
+            --error-color: #cf304a;
+            --dark-bg: #0b0e11;
+            --darker-bg: #181a20;
+            --card-bg: #1e2329;
+            --card-hover: #2b3139;
+            --text-primary: #ffffff;
+            --text-secondary: #848e9c;
+            --text-muted: #5e6673;
+            --border-color: #2b3139;
+            --border-light: #474d57;
+            --gradient-primary: linear-gradient(135deg, #f0b90b 0%, #fcd535 100%);
+            --gradient-secondary: linear-gradient(135deg, #1e2329 0%, #2b3139 100%);
+            --shadow-primary: 0 8px 32px rgba(240, 185, 11, 0.15);
+            --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4);
+            --shadow-hover: 0 8px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(240, 185, 11, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(252, 213, 53, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 40% 60%, rgba(240, 185, 11, 0.05) 0%, transparent 50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(11, 14, 17, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(11, 14, 17, 0.98);
+            box-shadow: var(--shadow-card);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #8b5cf6, #a855f7, #9333ea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .logo::before {
+            content: '💎';
+            font-size: 1.8rem;
+            filter: hue-rotate(270deg) saturate(1.5) brightness(1.2);
+            animation: gemPulse 2s ease-in-out infinite;
+            text-shadow: 0 0 20px rgba(139, 92, 246, 0.6);
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+            text-shadow: 0 0 30px rgba(139, 92, 246, 0.8);
+        }
+
+        .logo:hover::before {
+            animation: gemSpin 0.6s ease-in-out;
+        }
+
+        @keyframes gemPulse {
+            0%, 100% {
+                transform: scale(1);
+                filter: hue-rotate(270deg) saturate(1.5) brightness(1.2);
+            }
+            50% {
+                transform: scale(1.1);
+                filter: hue-rotate(290deg) saturate(2) brightness(1.4);
+            }
+        }
+
+        @keyframes gemSpin {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.2); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .nav-link:hover::before {
+            left: 100%;
+        }
+
+        .nav-link:hover {
+            color: #8b5cf6;
+            background: rgba(139, 92, 246, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.2);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #8b5cf6, #a855f7);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #8b5cf6, #a855f7, #9333ea);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4);
+        }
+
+        .cta-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .cta-button:hover .cta-icon {
+            transform: translateX(3px);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 4rem;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .particle-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: linear-gradient(135deg, #8b5cf6, #a855f7);
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: particleFloat 6s ease-in-out infinite;
+        }
+
+        .particle:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 20%; top: 80%; animation-delay: 1s; }
+        .particle:nth-child(3) { left: 30%; top: 40%; animation-delay: 2s; }
+        .particle:nth-child(4) { left: 40%; top: 70%; animation-delay: 3s; }
+        .particle:nth-child(5) { left: 50%; top: 30%; animation-delay: 4s; }
+        .particle:nth-child(6) { left: 60%; top: 60%; animation-delay: 5s; }
+        .particle:nth-child(7) { left: 70%; top: 20%; animation-delay: 0.5s; }
+        .particle:nth-child(8) { left: 80%; top: 50%; animation-delay: 1.5s; }
+        .particle:nth-child(9) { left: 90%; top: 80%; animation-delay: 2.5s; }
+        .particle:nth-child(10) { left: 15%; top: 60%; animation-delay: 3.5s; }
+
+        @keyframes particleFloat {
+            0%, 100% {
+                transform: translateY(0px) scale(1);
+                opacity: 0.6;
+            }
+            50% {
+                transform: translateY(-20px) scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        .geometric-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .shape {
+            position: absolute;
+            border: 2px solid rgba(139, 92, 246, 0.2);
+            border-radius: 50%;
+            animation: shapeRotate 20s linear infinite;
+        }
+
+        .shape-1 {
+            width: 100px;
+            height: 100px;
+            top: 10%;
+            right: 10%;
+            animation-duration: 15s;
+        }
+
+        .shape-2 {
+            width: 150px;
+            height: 150px;
+            bottom: 20%;
+            left: 5%;
+            animation-duration: 25s;
+            animation-direction: reverse;
+        }
+
+        .shape-3 {
+            width: 80px;
+            height: 80px;
+            top: 60%;
+            right: 30%;
+            animation-duration: 18s;
+        }
+
+        .shape-4 {
+            width: 120px;
+            height: 120px;
+            top: 30%;
+            left: 20%;
+            animation-duration: 22s;
+            animation-direction: reverse;
+        }
+
+        @keyframes shapeRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 50px;
+            padding: 0.75rem 1.5rem;
+            margin-bottom: 2rem;
+            animation: badgeFloat 3s ease-in-out infinite;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(139, 92, 246, 0.2);
+            gap: 0.5rem;
+        }
+
+        .badge-icon {
+            font-size: 1rem;
+            filter: hue-rotate(270deg) saturate(1.5) brightness(1.2);
+            animation: gemRotate 4s linear infinite;
+        }
+
+        .badge-text {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #8b5cf6;
+            text-shadow: 0 0 10px rgba(139, 92, 246, 0.3);
+        }
+
+        .badge-sparkle {
+            font-size: 0.75rem;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        @keyframes badgeFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        @keyframes gemRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .title-line {
+            opacity: 0;
+            animation: slideInLeft 1s ease-out 0.5s forwards;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #8b5cf6, #a855f7, #9333ea, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 200%;
+            animation: gradientShift 3s ease-in-out infinite, slideInRight 1s ease-out 0.8s forwards;
+            opacity: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .gem-icon {
+            font-size: 3rem;
+            filter: hue-rotate(270deg) saturate(1.8) brightness(1.3);
+            animation: gemPulseHero 2s ease-in-out infinite;
+            text-shadow: 0 0 30px rgba(139, 92, 246, 0.8);
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes gemPulseHero {
+            0%, 100% {
+                transform: scale(1);
+                filter: hue-rotate(270deg) saturate(1.8) brightness(1.3);
+            }
+            50% {
+                transform: scale(1.1);
+                filter: hue-rotate(290deg) saturate(2.2) brightness(1.5);
+            }
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            line-height: 1.6;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            background: var(--card-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-card);
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            font-family: 'JetBrains Mono', monospace;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--text-primary), var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-features {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .feature-pill {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .feature-pill:hover {
+            background: rgba(240, 185, 11, 0.1);
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .trading-widget {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.05), rgba(168, 85, 247, 0.05));
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 8px 32px rgba(139, 92, 246, 0.1);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .trading-widget::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #8b5cf6, #a855f7, #9333ea);
+            animation: widgetGlow 3s ease-in-out infinite;
+        }
+
+        .trading-widget:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(139, 92, 246, 0.2);
+            border-color: rgba(139, 92, 246, 0.4);
+        }
+
+        @keyframes widgetGlow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .widget-gem {
+            filter: hue-rotate(270deg) saturate(1.5) brightness(1.2);
+            animation: widgetGemPulse 2s ease-in-out infinite;
+            margin-right: 0.5rem;
+        }
+
+        @keyframes widgetGemPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .widget-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .widget-header h3 {
+            margin: 0;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .price-display {
+            text-align: right;
+        }
+
+        .price {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 800;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--text-primary);
+        }
+
+        .change {
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .mini-chart {
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .quick-btn {
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .quick-btn.buy {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .quick-btn.buy:hover {
+            background: #0ea76a;
+            transform: translateY(-2px);
+        }
+
+        .quick-btn.sell {
+            background: var(--warning-color);
+            color: white;
+        }
+
+        .quick-btn.sell:hover {
+            background: #e53e3e;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: var(--dark-bg);
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary-color);
+            padding: 1rem 2rem;
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-tertiary {
+            background: var(--card-bg);
+            color: var(--text-primary);
+            padding: 1rem 2rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-tertiary:hover {
+            background: var(--card-hover);
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Price Ticker */
+        .price-ticker {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: rgba(15, 15, 35, 0.95);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border-color);
+            padding: 1rem 0;
+            z-index: 1000;
+        }
+
+        .ticker-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .price-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .price-value {
+            font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .price-change {
+            font-size: 0.875rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .positive {
+            color: var(--success-color);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .negative {
+            color: var(--error-color);
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 5rem 2rem;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            backdrop-filter: blur(20px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 5rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, var(--text-primary), var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(20px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .feature-description {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* Chart Section */
+        .chart-section {
+            padding: 5rem 2rem;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .chart-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(20px);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .chart-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .chart-controls {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chart-btn {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .chart-btn.active,
+        .chart-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        #priceChart {
+            max-height: 400px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .ticker-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Background Effects */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 80%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(240, 147, 251, 0.1) 0%, transparent 50%);
+            z-index: 1;
+        }
+
+        /* Loading States */
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Roadmap Section Styles */
+        .roadmap-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, var(--darker-bg) 0%, var(--card-bg) 100%);
+        }
+
+        .roadmap-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 3rem;
+        }
+
+        .roadmap-timeline {
+            position: relative;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(5px);
+        }
+
+        .timeline-item.active {
+            transform: translateX(10px);
+        }
+
+        .timeline-marker {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-right: 1.5rem;
+        }
+
+        .marker-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+
+        .timeline-item.active .marker-icon {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: var(--dark-bg);
+            box-shadow: 0 0 20px rgba(240, 185, 11, 0.5);
+        }
+
+        .marker-line {
+            width: 2px;
+            height: 60px;
+            background: var(--border-color);
+            margin-top: 10px;
+        }
+
+        .timeline-item:last-child .marker-line {
+            display: none;
+        }
+
+        .timeline-content {
+            flex: 1;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item.active .timeline-content {
+            background: var(--card-hover);
+            border-color: var(--primary-color);
+            box-shadow: var(--shadow-card);
+        }
+
+        .timeline-period {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .timeline-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .timeline-status {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-status.planned {
+            background: rgba(59, 130, 246, 0.2);
+            color: #3b82f6;
+        }
+
+        .timeline-status.development {
+            background: rgba(240, 185, 11, 0.2);
+            color: var(--primary-color);
+        }
+
+        .timeline-status.not-started {
+            background: rgba(107, 114, 128, 0.2);
+            color: #6b7280;
+        }
+
+        .timeline-status.conceptual {
+            background: rgba(139, 92, 246, 0.2);
+            color: #8b5cf6;
+        }
+
+        .timeline-progress {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-color);
+            border-radius: 3px;
+            transition: width 1s ease;
+        }
+
+        .progress-text {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .roadmap-details {
+            position: relative;
+        }
+
+        .phase-details {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .phase-details.active {
+            display: block;
+        }
+
+        .phase-details h3 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--text-primary);
+        }
+
+        .phase-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .phase-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 1rem;
+            font-size: 0.875rem;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .phase-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .roadmap-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .metric-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .metric-card:hover {
+            background: var(--card-hover);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-card);
+        }
+
+        .metric-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .metric-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Technology Section Styles */
+        .technology-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #0b0e11 0%, #1a1d29 50%, #1e2329 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .technology-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 80%, rgba(147, 51, 234, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .tech-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .tech-gem {
+            filter: hue-rotate(270deg) saturate(1.5) brightness(1.2);
+            animation: techGemPulse 3s ease-in-out infinite;
+            margin-right: 1rem;
+            text-shadow: 0 0 20px rgba(139, 92, 246, 0.6);
+        }
+
+        @keyframes techGemPulse {
+            0%, 100% {
+                transform: scale(1) rotate(0deg);
+                filter: hue-rotate(270deg) saturate(1.5) brightness(1.2);
+            }
+            50% {
+                transform: scale(1.1) rotate(180deg);
+                filter: hue-rotate(290deg) saturate(2) brightness(1.4);
+            }
+        }
+
+        .tech-subtitle {
+            font-size: 1.125rem;
+            color: #848e9c;
+            max-width: 600px;
+            margin: 1rem auto 0;
+            line-height: 1.6;
+        }
+
+        .tech-categories {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+        }
+
+        .tech-category {
+            position: relative;
+        }
+
+        .category-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: #ffffff;
+            text-align: center;
+            justify-content: center;
+        }
+
+        .category-icon {
+            font-size: 2.5rem;
+            animation: categoryIconFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes categoryIconFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .tech-card {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.05), rgba(168, 85, 247, 0.05));
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .tech-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #8b5cf6, #a855f7, #9333ea);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .tech-card:hover::before {
+            opacity: 1;
+        }
+
+        .tech-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(168, 85, 247, 0.1));
+            border-color: rgba(139, 92, 246, 0.4);
+            box-shadow: 0 15px 40px rgba(139, 92, 246, 0.2);
+        }
+
+        .tech-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+            text-align: center;
+            animation: techIconPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes techIconPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .tech-card h4 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        .tech-card p {
+            color: #848e9c;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .tech-specs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .spec {
+            background: rgba(139, 92, 246, 0.1);
+            color: #8b5cf6;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .spec:hover {
+            background: rgba(139, 92, 246, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Technical Specifications */
+        .tech-specs-section {
+            margin-top: 5rem;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .specs-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        .specs-gem {
+            filter: hue-rotate(270deg) saturate(1.5) brightness(1.2);
+            animation: specsGemRotate 6s linear infinite;
+            text-shadow: 0 0 20px rgba(139, 92, 246, 0.6);
+        }
+
+        @keyframes specsGemRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .spec-category {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.05), rgba(168, 85, 247, 0.05));
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .spec-category:hover {
+            transform: translateY(-5px);
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(168, 85, 247, 0.1));
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.2);
+        }
+
+        .spec-category h4 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #8b5cf6;
+            text-align: center;
+        }
+
+        .spec-items {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .spec-item:hover {
+            background: rgba(139, 92, 246, 0.1);
+            border-color: rgba(139, 92, 246, 0.3);
+            transform: translateX(5px);
+        }
+
+        .spec-label {
+            font-size: 0.875rem;
+            color: #848e9c;
+            font-weight: 500;
+        }
+
+        .spec-value {
+            font-size: 0.875rem;
+            color: #8b5cf6;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Responsive updates for roadmap */
+        @media (max-width: 768px) {
+            .roadmap-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .roadmap-metrics {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .phase-items {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .specs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .category-title {
+                font-size: 1.5rem;
+            }
+
+            .tech-categories {
+                gap: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">Kontour Coin</div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#technology" class="nav-link">Technology</a></li>
+                <li><a href="#roadmap" class="nav-link">Roadmap</a></li>
+                <li><a href="#community" class="nav-link">Community</a></li>
+            </ul>
+            <a href="#trade" class="cta-button">
+                <span class="cta-text">Trade Now</span>
+                <span class="cta-icon">🚀</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <!-- Animated Background -->
+        <div class="hero-background">
+            <div class="particle-container">
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+            </div>
+            <div class="geometric-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+                <div class="shape shape-4"></div>
+            </div>
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-icon">💎</span>
+                <span class="badge-text">Now Live: Quantum-Enhanced Trading</span>
+                <span class="badge-sparkle">✨</span>
+            </div>
+            <h1 class="hero-title">
+                <span class="title-line">Trade the Future with</span>
+                <span class="gradient-text">
+                    <span class="gem-icon">💎</span>
+                    Kontour Coin
+                </span>
+            </h1>
+            <p class="hero-description">
+                The world's most advanced cryptocurrency platform powered by AI agents,
+                quantum computing, and real-time Silicon Valley innovation data.
+            </p>
+
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="heroTotalUsers">125K+</div>
+                    <div class="stat-label">Active Traders</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="heroVolume">$2.4B</div>
+                    <div class="stat-label">24h Volume</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="heroAIAgents">67</div>
+                    <div class="stat-label">AI Agents</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="heroQuantumOps">1.2M</div>
+                    <div class="stat-label">Quantum Ops/sec</div>
+                </div>
+            </div>
+
+            <div class="hero-buttons">
+                <a href="trading-platform.html" class="btn-primary">
+                    <i class="fas fa-chart-line"></i>
+                    Start Trading Now
+                </a>
+                <a href="#wallet" class="btn-secondary">
+                    <i class="fas fa-wallet"></i>
+                    Connect Wallet
+                </a>
+                <a href="#swap" class="btn-tertiary">
+                    <i class="fas fa-exchange-alt"></i>
+                    Swap Tokens
+                </a>
+            </div>
+
+            <div class="hero-features">
+                <div class="feature-pill">
+                    <i class="fas fa-shield-alt"></i>
+                    Quantum Secured
+                </div>
+                <div class="feature-pill">
+                    <i class="fas fa-robot"></i>
+                    AI Powered
+                </div>
+                <div class="feature-pill">
+                    <i class="fas fa-network-wired"></i>
+                    Cross-Chain
+                </div>
+                <div class="feature-pill">
+                    <i class="fas fa-bolt"></i>
+                    Lightning Fast
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="trading-widget">
+                <div class="widget-header">
+                    <h3><span class="widget-gem">💎</span> KTR/USD</h3>
+                    <div class="price-display">
+                        <span class="price" id="heroPrice">$1.2500</span>
+                        <span class="change positive" id="heroChange">+5.67%</span>
+                    </div>
+                </div>
+                <div class="mini-chart">
+                    <canvas id="heroChart" width="300" height="150"></canvas>
+                </div>
+                <div class="quick-actions">
+                    <button class="quick-btn buy">
+                        <i class="fas fa-arrow-up"></i>
+                        Buy KTR
+                    </button>
+                    <button class="quick-btn sell">
+                        <i class="fas fa-arrow-down"></i>
+                        Sell KTR
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Stats -->
+    <section class="stats-section">
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <div class="stat-value" id="marketCap">$625M</div>
+                <div class="stat-label">Market Cap</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-value" id="volume24h">$15M</div>
+                <div class="stat-label">24h Volume</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-value" id="holders">125K</div>
+                <div class="stat-label">Holders</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🤖</div>
+                <div class="stat-value" id="aiAgents">67</div>
+                <div class="stat-label">AI Agents</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Price Chart -->
+    <section class="chart-section">
+        <div class="chart-container">
+            <div class="chart-header">
+                <h2 class="chart-title">KTR Price Chart</h2>
+                <div class="chart-controls">
+                    <button class="chart-btn active" data-period="24h">24H</button>
+                    <button class="chart-btn" data-period="7d">7D</button>
+                    <button class="chart-btn" data-period="30d">30D</button>
+                    <button class="chart-btn" data-period="1y">1Y</button>
+                </div>
+            </div>
+            <canvas id="priceChart"></canvas>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="features-section">
+        <h2 class="section-title">Revolutionary Features</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3 class="feature-title">AI-Powered Trading</h3>
+                <p class="feature-description">Advanced AI agents execute trades 24/7, analyzing market conditions and optimizing your portfolio with machine learning algorithms.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚛️</div>
+                <h3 class="feature-title">Quantum Security</h3>
+                <p class="feature-description">Quantum-enhanced cryptography ensures your transactions are secure against future quantum computing threats.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌐</div>
+                <h3 class="feature-title">Cross-Chain Bridge</h3>
+                <p class="feature-description">Seamlessly transfer assets across multiple blockchain networks with our quantum-secured bridge technology.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📈</div>
+                <h3 class="feature-title">DeFi Integration</h3>
+                <p class="feature-description">Access yield farming, liquidity mining, and automated portfolio management through our integrated DeFi protocols.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏭</div>
+                <h3 class="feature-title">Silicon Valley Data</h3>
+                <p class="feature-description">Real-time integration with Silicon Valley innovation metrics, startup funding data, and tech market trends.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3 class="feature-title">Lightning Fast</h3>
+                <p class="feature-description">Process thousands of transactions per second with near-zero fees using our optimized blockchain architecture.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Section -->
+    <section id="technology" class="technology-section">
+        <div class="tech-header">
+            <h2 class="section-title">
+                <span class="tech-gem">💎</span>
+                Advanced Technology Stack
+            </h2>
+            <p class="tech-subtitle">Cutting-edge technologies powering the future of cryptocurrency</p>
+        </div>
+
+        <!-- Core Technologies -->
+        <div class="tech-categories">
+            <div class="tech-category">
+                <h3 class="category-title">
+                    <span class="category-icon">🤖</span>
+                    Artificial Intelligence
+                </h3>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <div class="tech-icon">🧠</div>
+                        <h4>Neural Networks</h4>
+                        <p>Deep learning models with transformer architecture for market prediction and pattern recognition.</p>
+                        <div class="tech-specs">
+                            <span class="spec">GPT-4 Integration</span>
+                            <span class="spec">Real-time Learning</span>
+                            <span class="spec">99.7% Accuracy</span>
+                        </div>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-icon">🎯</div>
+                        <h4>Autonomous Agents</h4>
+                        <p>Self-executing trading bots with reinforcement learning capabilities and risk management.</p>
+                        <div class="tech-specs">
+                            <span class="spec">24/7 Trading</span>
+                            <span class="spec">Multi-Strategy</span>
+                            <span class="spec">Risk Control</span>
+                        </div>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-icon">📊</div>
+                        <h4>Predictive Analytics</h4>
+                        <p>Advanced algorithms analyzing market sentiment, news, and social media for price predictions.</p>
+                        <div class="tech-specs">
+                            <span class="spec">Sentiment Analysis</span>
+                            <span class="spec">News Processing</span>
+                            <span class="spec">Social Signals</span>
+                        </div>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-icon">🔮</div>
+                        <h4>Machine Learning</h4>
+                        <p>Ensemble models combining multiple ML algorithms for superior trading performance.</p>
+                        <div class="tech-specs">
+                            <span class="spec">Random Forest</span>
+                            <span class="spec">XGBoost</span>
+                            <span class="spec">LSTM Networks</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-category">
+                <h3 class="category-title">
+                    <span class="category-icon">⚛️</span>
+                    Quantum Computing
+                </h3>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <div class="tech-icon">🔐</div>
+                        <h4>Quantum Cryptography</h4>
+                        <p>Post-quantum cryptographic algorithms ensuring security against quantum computer attacks.</p>
+                        <div class="tech-specs">
+                            <span class="spec">CRYSTALS-Kyber</span>
+                            <span class="spec">SPHINCS+</span>
+                            <span class="spec">Quantum-Safe</span>
+                        </div>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-icon">⚡</div>
+                        <h4>Quantum Processing</h4>
+                        <p>Quantum algorithms for optimization problems and complex mathematical computations.</p>
+                        <div class="tech-specs">
+                            <span class="spec">Shor's Algorithm</span>
+                            <span class="spec">Grover's Search</span>
+                            <span class="spec">QAOA</span>
+                        </div>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-icon">🌐</div>
+                        <h4>Quantum Networks</h4>
+                        <p>Quantum communication protocols for ultra-secure data transmission and verification.</p>
+                        <div class="tech-specs">
+                            <span class="spec">Quantum Key Distribution</span>
+                            <span class="spec">Entanglement</span>
+                            <span class="spec">Teleportation</span>
+                        </div>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-icon">🔬</div>
+                        <h4>Quantum Simulation</h4>
+                        <p>Quantum simulators for modeling complex financial systems and market dynamics.</p>
+                        <div class="tech-specs">
+                            <span class="spec">Monte Carlo</span>
+                            <span class="spec">Portfolio Optimization</span>
+                            <span class="spec">Risk Modeling</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-category">
+                <h3 class="category-title">
+                    <span class="category-icon">🔗</span>
+                    Blockchain Infrastructure
+                </h3>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <div class="tech-icon">🏗️</div>
+                        <h4>Hybrid Consensus</h4>
+                        <p>Advanced consensus mechanism combining Delegated Proof of Stake with Byzantine Fault Tolerance.</p>
+                        <div class="tech-specs">
+                            <span class="spec">DPoS + BFT</span>
+                            <span class="spec">101 Validators</span>
+                            <span class="spec">3s Finality</span>
+                        </div>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-icon">🔀</div>
+                        <h4>Sharding Technology</h4>
+                        <p>Horizontal scaling through state sharding with cross-shard communication protocols.</p>
+                        <div class="tech-specs">
+                            <span class="spec">64 Shards</span>
+                            <span class="spec">Cross-Shard TX</span>
+                            <span class="spec">Dynamic Rebalancing</span>
+                        </div>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-icon">🚀</div>
+                        <h4>Layer 2 Solutions</h4>
+                        <p>Zero-knowledge rollups and optimistic rollups for enhanced scalability and reduced fees.</p>
+                        <div class="tech-specs">
+                            <span class="spec">ZK-Rollups</span>
+                            <span class="spec">Optimistic Rollups</span>
+                            <span class="spec">State Channels</span>
+                        </div>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-icon">🌉</div>
+                        <h4>Cross-Chain Bridges</h4>
+                        <p>Interoperability protocols connecting multiple blockchain networks seamlessly.</p>
+                        <div class="tech-specs">
+                            <span class="spec">Ethereum Bridge</span>
+                            <span class="spec">BSC Bridge</span>
+                            <span class="spec">Polygon Bridge</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-category">
+                <h3 class="category-title">
+                    <span class="category-icon">🏭</span>
+                    Silicon Valley Integration
+                </h3>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <div class="tech-icon">📈</div>
+                        <h4>Innovation Metrics</h4>
+                        <p>Real-time tracking of Silicon Valley innovation indices and technology adoption rates.</p>
+                        <div class="tech-specs">
+                            <span class="spec">Patent Filings</span>
+                            <span class="spec">Startup Activity</span>
+                            <span class="spec">VC Funding</span>
+                        </div>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-icon">💰</div>
+                        <h4>Funding Data</h4>
+                        <p>Live integration with venture capital funding rounds and startup valuations.</p>
+                        <div class="tech-specs">
+                            <span class="spec">Series A-Z</span>
+                            <span class="spec">IPO Tracking</span>
+                            <span class="spec">Unicorn Status</span>
+                        </div>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-icon">🎯</div>
+                        <h4>Market Intelligence</h4>
+                        <p>AI-powered analysis of tech market trends and emerging technology sectors.</p>
+                        <div class="tech-specs">
+                            <span class="spec">Trend Analysis</span>
+                            <span class="spec">Sector Mapping</span>
+                            <span class="spec">Disruption Signals</span>
+                        </div>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-icon">🤝</div>
+                        <h4>Partnership Network</h4>
+                        <p>Strategic partnerships with leading Silicon Valley companies and research institutions.</p>
+                        <div class="tech-specs">
+                            <span class="spec">Stanford Research</span>
+                            <span class="spec">Google Cloud</span>
+                            <span class="spec">Y Combinator</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technical Specifications -->
+        <div class="tech-specs-section">
+            <h3 class="specs-title">
+                <span class="specs-gem">💎</span>
+                Technical Specifications
+            </h3>
+            <div class="specs-grid">
+                <div class="spec-category">
+                    <h4>Performance Metrics</h4>
+                    <div class="spec-items">
+                        <div class="spec-item">
+                            <span class="spec-label">Transaction Throughput</span>
+                            <span class="spec-value">100,000 TPS</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Block Time</span>
+                            <span class="spec-value">3 seconds</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Finality Time</span>
+                            <span class="spec-value">6 seconds</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Network Latency</span>
+                            <span class="spec-value">&lt; 100ms</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="spec-category">
+                    <h4>Security Features</h4>
+                    <div class="spec-items">
+                        <div class="spec-item">
+                            <span class="spec-label">Encryption</span>
+                            <span class="spec-value">AES-256 + Quantum</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Hash Algorithm</span>
+                            <span class="spec-value">SHA-3 + BLAKE3</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Digital Signatures</span>
+                            <span class="spec-value">EdDSA + SPHINCS+</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Quantum Resistance</span>
+                            <span class="spec-value">NIST Level 5</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="spec-category">
+                    <h4>Network Architecture</h4>
+                    <div class="spec-items">
+                        <div class="spec-item">
+                            <span class="spec-label">Validator Nodes</span>
+                            <span class="spec-value">101 Active</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Shard Count</span>
+                            <span class="spec-value">64 Shards</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Consensus Model</span>
+                            <span class="spec-value">Hybrid DPoS-BFT</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Governance</span>
+                            <span class="spec-value">On-chain DAO</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="spec-category">
+                    <h4>AI Capabilities</h4>
+                    <div class="spec-items">
+                        <div class="spec-item">
+                            <span class="spec-label">Model Architecture</span>
+                            <span class="spec-value">Transformer + CNN</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Training Data</span>
+                            <span class="spec-value">10TB+ Market Data</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Prediction Accuracy</span>
+                            <span class="spec-value">99.7%</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Response Time</span>
+                            <span class="spec-value">&lt; 50ms</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap Section -->
+    <section id="roadmap" class="roadmap-section">
+        <div class="roadmap-header">
+            <h2 class="section-title">
+                <i class="fas fa-route"></i>
+                Development Roadmap
+            </h2>
+            <p class="section-subtitle">Our journey to revolutionize cryptocurrency with quantum computing and AI</p>
+        </div>
+
+        <div class="roadmap-container">
+            <div class="roadmap-timeline">
+                <div class="timeline-item active" data-phase="0">
+                    <div class="timeline-marker">
+                        <div class="marker-icon">📋</div>
+                        <div class="marker-line"></div>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-period">2025 Q1-Q2</div>
+                        <div class="timeline-title">Research & Design</div>
+                        <div class="timeline-status planned">Planned</div>
+                        <div class="timeline-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 15%"></div>
+                            </div>
+                            <span class="progress-text">15%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-phase="1">
+                    <div class="timeline-marker">
+                        <div class="marker-icon">🚧</div>
+                        <div class="marker-line"></div>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-period">2025 Q3-2026 Q1</div>
+                        <div class="timeline-title">Core Protocol Development</div>
+                        <div class="timeline-status development">In Development</div>
+                        <div class="timeline-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 35%"></div>
+                            </div>
+                            <span class="progress-text">35%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-phase="2">
+                    <div class="timeline-marker">
+                        <div class="marker-icon">⏳</div>
+                        <div class="marker-line"></div>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-period">2026 Q2-Q3</div>
+                        <div class="timeline-title">Testnet Launch</div>
+                        <div class="timeline-status not-started">Not Started</div>
+                        <div class="timeline-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <span class="progress-text">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-phase="3">
+                    <div class="timeline-marker">
+                        <div class="marker-icon">🚀</div>
+                        <div class="marker-line"></div>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-period">2026 Q4</div>
+                        <div class="timeline-title">Mainnet Launch</div>
+                        <div class="timeline-status not-started">Not Started</div>
+                        <div class="timeline-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <span class="progress-text">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-phase="4">
+                    <div class="timeline-marker">
+                        <div class="marker-icon">💡</div>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-period">2027+</div>
+                        <div class="timeline-title">Ecosystem Expansion</div>
+                        <div class="timeline-status conceptual">Conceptual</div>
+                        <div class="timeline-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <span class="progress-text">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="roadmap-details">
+                <div class="phase-details active" id="phase-0">
+                    <h3>Research & Design Phase</h3>
+                    <div class="phase-items">
+                        <div class="phase-item">✓ Whitepaper Development</div>
+                        <div class="phase-item">✓ Node Specifications</div>
+                        <div class="phase-item">✓ Security Audits</div>
+                        <div class="phase-item">✓ Launch Educational Platform</div>
+                        <div class="phase-item">✓ Interactive Learning Modules</div>
+                        <div class="phase-item">✓ Community Tutorials</div>
+                        <div class="phase-item">✓ Developer Documentation</div>
+                    </div>
+                </div>
+
+                <div class="phase-details" id="phase-1">
+                    <h3>Core Protocol Development</h3>
+                    <div class="phase-items">
+                        <div class="phase-item">🔧 Hybrid DPoS + BFT Consensus Codebase</div>
+                        <div class="phase-item">🔧 Sharding Implementation</div>
+                        <div class="phase-item">🔧 ZK-Rollup Framework</div>
+                        <div class="phase-item">🔧 Security Testing</div>
+                        <div class="phase-item">🎮 GameFi Platform Launch</div>
+                        <div class="phase-item">🎨 NFT Marketplace</div>
+                        <div class="phase-item">🎯 Play-to-Earn Mechanics</div>
+                        <div class="phase-item">🛠️ Game Developer SDK</div>
+                    </div>
+                </div>
+
+                <div class="phase-details" id="phase-2">
+                    <h3>Testnet Launch</h3>
+                    <div class="phase-items">
+                        <div class="phase-item">⚡ Stress Testing (100,000 TPS)</div>
+                        <div class="phase-item">🔗 Cross-shard Validation</div>
+                        <div class="phase-item">⏱️ Latency Testing</div>
+                        <div class="phase-item">👥 Validator Onboarding</div>
+                        <div class="phase-item">🏛️ Governance Portal</div>
+                        <div class="phase-item">💰 Staking Platform</div>
+                        <div class="phase-item">🎉 Community Events</div>
+                        <div class="phase-item">🔄 DeFi Integration</div>
+                    </div>
+                </div>
+
+                <div class="phase-details" id="phase-3">
+                    <h3>Mainnet Launch</h3>
+                    <div class="phase-items">
+                        <div class="phase-item">🔗 101 Validator Nodes</div>
+                        <div class="phase-item">📋 Regulatory Compliance (MSB, VASP, FSA)</div>
+                        <div class="phase-item">🏦 Exchange Integration</div>
+                        <div class="phase-item">💎 Public Sale</div>
+                    </div>
+                </div>
+
+                <div class="phase-details" id="phase-4">
+                    <h3>Ecosystem Expansion</h3>
+                    <div class="phase-items">
+                        <div class="phase-item">🤝 Enterprise Partnerships</div>
+                        <div class="phase-item">🏦 DeFi Protocol Suite</div>
+                        <div class="phase-item">🌍 Launch in 50+ countries</div>
+                        <div class="phase-item">⚛️ Implement quantum resistance</div>
+                        <div class="phase-item">📈 Scale to 100k+ validators</div>
+                        <div class="phase-item">🔧 Deploy advanced DeFi protocols</div>
+                        <div class="phase-item">🌉 Cross-chain Integration</div>
+                        <div class="phase-item">📱 Mobile App Launch</div>
+                        <div class="phase-item">🏢 Enterprise Solutions</div>
+                        <div class="phase-item">📊 Advanced Trading Features</div>
+                        <div class="phase-item">🔌 Release enterprise APIs</div>
+                        <div class="phase-item">🏛️ Launch institutional partnerships</div>
+                        <div class="phase-item">📜 Obtain regulatory licenses</div>
+                        <div class="phase-item">🔒 Deploy institutional custody</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Metrics -->
+        <div class="roadmap-metrics">
+            <div class="metric-card">
+                <div class="metric-icon">🎯</div>
+                <div class="metric-value">100,000</div>
+                <div class="metric-label">TPS Target</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon">🔗</div>
+                <div class="metric-value">101</div>
+                <div class="metric-label">Validator Nodes</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon">🌍</div>
+                <div class="metric-value">50+</div>
+                <div class="metric-label">Countries</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon">⚛️</div>
+                <div class="metric-value">100%</div>
+                <div class="metric-label">Quantum Resistant</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Price Ticker -->
+    <div class="price-ticker">
+        <div class="ticker-content">
+            <div class="price-item">
+                <span>💎 KTR</span>
+                <span class="price-value" id="ktrPrice">$1.25</span>
+                <span class="price-change positive" id="ktrChange">+5.67%</span>
+            </div>
+            <div class="price-item">
+                <span>₿ BTC</span>
+                <span class="price-value" id="btcPrice">$45,234</span>
+                <span class="price-change" id="btcChange">+2.34%</span>
+            </div>
+            <div class="price-item">
+                <span>Ξ ETH</span>
+                <span class="price-value" id="ethPrice">$3,456</span>
+                <span class="price-change" id="ethChange">-1.23%</span>
+            </div>
+            <div class="price-item">
+                <span>🤖 AI Agents</span>
+                <span class="price-value" id="activeAgents">67</span>
+                <span class="price-change positive">Active</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="advanced-animations.js"></script>
+</body>
+</html>

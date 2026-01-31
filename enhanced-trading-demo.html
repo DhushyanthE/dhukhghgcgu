@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced Trading System Demo | Kontour Coin 💎</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #8B5CF6 0%, #C084FC 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            background: #f8fafc;
+        }
+        
+        .status-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-left: 4px solid #8B5CF6;
+        }
+        
+        .status-card h3 {
+            color: #8B5CF6;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        
+        .metric:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        
+        .metric-label {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        
+        .metric-value {
+            font-weight: 600;
+            color: #1e293b;
+        }
+        
+        .metric-value.positive {
+            color: #10b981;
+        }
+        
+        .metric-value.negative {
+            color: #ef4444;
+        }
+        
+        .actions {
+            padding: 30px;
+            text-align: center;
+            background: white;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            margin: 0 10px 10px 0;
+            background: linear-gradient(135deg, #8B5CF6 0%, #C084FC 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.3);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #8B5CF6;
+            color: #8B5CF6;
+        }
+        
+        .btn-outline:hover {
+            background: #8B5CF6;
+            color: white;
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .status-online {
+            background: #10b981;
+            animation: pulse 2s infinite;
+        }
+        
+        .status-offline {
+            background: #ef4444;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .loading {
+            color: #64748b;
+            font-style: italic;
+        }
+        
+        .api-section {
+            padding: 30px;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .api-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .api-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .api-card h4 {
+            color: #8B5CF6;
+            margin-bottom: 10px;
+        }
+        
+        .api-endpoint {
+            font-family: 'Monaco', 'Menlo', monospace;
+            background: #f1f5f9;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            margin: 5px 0;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Enhanced Trading System</h1>
+            <p>Advanced AI-Powered Trading with Real-Time Accuracy Monitoring</p>
+        </div>
+        
+        <div class="status-grid">
+            <div class="status-card">
+                <h3>🔧 Trading Engine Status</h3>
+                <div class="metric">
+                    <span class="metric-label">Service Status</span>
+                    <span class="metric-value" id="engine-status">
+                        <span class="status-indicator status-offline"></span>
+                        <span class="loading">Checking...</span>
+                    </span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Active Orders</span>
+                    <span class="metric-value" id="active-orders">-</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Accuracy Rate</span>
+                    <span class="metric-value" id="accuracy-rate">-</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Engine Running</span>
+                    <span class="metric-value" id="engine-running">-</span>
+                </div>
+            </div>
+            
+            <div class="status-card">
+                <h3>💰 Portfolio Status</h3>
+                <div class="metric">
+                    <span class="metric-label">Total Value</span>
+                    <span class="metric-value" id="total-value">-</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Available Balance</span>
+                    <span class="metric-value" id="available-balance">-</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Daily P&L</span>
+                    <span class="metric-value" id="daily-pnl">-</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Total Trades</span>
+                    <span class="metric-value" id="total-trades">-</span>
+                </div>
+            </div>
+            
+            <div class="status-card">
+                <h3>📊 Accuracy Monitor</h3>
+                <div class="metric">
+                    <span class="metric-label">Monitor Status</span>
+                    <span class="metric-value" id="monitor-status">
+                        <span class="status-indicator status-offline"></span>
+                        <span class="loading">Checking...</span>
+                    </span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">24h Accuracy</span>
+                    <span class="metric-value" id="accuracy-24h">-</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Avg Confidence</span>
+                    <span class="metric-value" id="avg-confidence">-</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Avg P&L</span>
+                    <span class="metric-value" id="avg-pnl">-</span>
+                </div>
+            </div>
+            
+            <div class="status-card">
+                <h3>🤖 AI Models</h3>
+                <div class="metric">
+                    <span class="metric-label">Neural Network</span>
+                    <span class="metric-value positive">74.2% Accuracy</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Quantum Enhanced</span>
+                    <span class="metric-value positive">68.9% Accuracy</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Ensemble Model</span>
+                    <span class="metric-value positive">79.8% Accuracy</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Models Active</span>
+                    <span class="metric-value">3/3</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="actions">
+            <h3 style="margin-bottom: 20px; color: #1e293b;">System Actions</h3>
+            <button class="btn" onclick="refreshData()">🔄 Refresh Data</button>
+            <a href="http://localhost:8090/docs" class="btn" target="_blank">📚 Trading Engine API</a>
+            <a href="http://localhost:8091/docs" class="btn" target="_blank">📊 Accuracy Monitor API</a>
+            <a href="http://localhost:3000" class="btn btn-outline" target="_blank">🌐 Frontend Dashboard</a>
+        </div>
+        
+        <div class="api-section">
+            <h3 style="margin-bottom: 20px; color: #1e293b; text-align: center;">API Endpoints</h3>
+            <div class="api-grid">
+                <div class="api-card">
+                    <h4>Enhanced Trading Engine</h4>
+                    <div class="api-endpoint">GET /health</div>
+                    <div class="api-endpoint">GET /portfolio</div>
+                    <div class="api-endpoint">GET /accuracy</div>
+                    <div class="api-endpoint">GET /signals</div>
+                    <div class="api-endpoint">GET /orders</div>
+                    <div class="api-endpoint">WS /ws</div>
+                </div>
+                
+                <div class="api-card">
+                    <h4>Accuracy Monitor</h4>
+                    <div class="api-endpoint">GET /health</div>
+                    <div class="api-endpoint">GET /real-time-accuracy</div>
+                    <div class="api-endpoint">GET /model-rankings</div>
+                    <div class="api-endpoint">GET /optimization-suggestions</div>
+                    <div class="api-endpoint">POST /record-prediction</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // API endpoints
+        const TRADING_ENGINE_URL = 'http://localhost:8090';
+        const ACCURACY_MONITOR_URL = 'http://localhost:8091';
+        
+        // Fetch trading engine status
+        async function fetchTradingEngineStatus() {
+            try {
+                const response = await fetch(`${TRADING_ENGINE_URL}/health`);
+                const data = await response.json();
+                
+                document.getElementById('engine-status').innerHTML = `
+                    <span class="status-indicator status-online"></span>
+                    Online
+                `;
+                document.getElementById('active-orders').textContent = data.active_orders || 0;
+                document.getElementById('accuracy-rate').textContent = `${(data.accuracy_rate * 100).toFixed(1)}%`;
+                document.getElementById('engine-running').textContent = data.engine_running ? 'Yes' : 'No';
+                
+            } catch (error) {
+                document.getElementById('engine-status').innerHTML = `
+                    <span class="status-indicator status-offline"></span>
+                    Offline
+                `;
+                console.error('Trading engine error:', error);
+            }
+        }
+        
+        // Fetch portfolio data
+        async function fetchPortfolioData() {
+            try {
+                const response = await fetch(`${TRADING_ENGINE_URL}/portfolio`);
+                const data = await response.json();
+                
+                document.getElementById('total-value').textContent = `$${data.total_value.toLocaleString()}`;
+                document.getElementById('available-balance').textContent = `$${data.available_balance.toFixed(2)}`;
+                
+                const dailyPnl = data.daily_pnl;
+                const dailyPnlElement = document.getElementById('daily-pnl');
+                dailyPnlElement.textContent = `$${dailyPnl.toFixed(2)}`;
+                dailyPnlElement.className = `metric-value ${dailyPnl >= 0 ? 'positive' : 'negative'}`;
+                
+                document.getElementById('total-trades').textContent = data.total_trades;
+                
+            } catch (error) {
+                console.error('Portfolio data error:', error);
+            }
+        }
+        
+        // Fetch accuracy monitor status
+        async function fetchAccuracyMonitorStatus() {
+            try {
+                const healthResponse = await fetch(`${ACCURACY_MONITOR_URL}/health`);
+                const healthData = await healthResponse.json();
+                
+                document.getElementById('monitor-status').innerHTML = `
+                    <span class="status-indicator status-online"></span>
+                    Online
+                `;
+                
+                const accuracyResponse = await fetch(`${ACCURACY_MONITOR_URL}/real-time-accuracy`);
+                const accuracyData = await accuracyResponse.json();
+                
+                document.getElementById('accuracy-24h').textContent = `${(accuracyData.accuracy_24h * 100).toFixed(1)}%`;
+                document.getElementById('avg-confidence').textContent = `${(accuracyData.avg_confidence_24h * 100).toFixed(1)}%`;
+                
+                const avgPnl = accuracyData.avg_pnl_24h;
+                const avgPnlElement = document.getElementById('avg-pnl');
+                avgPnlElement.textContent = `$${avgPnl.toFixed(2)}`;
+                avgPnlElement.className = `metric-value ${avgPnl >= 0 ? 'positive' : 'negative'}`;
+                
+            } catch (error) {
+                document.getElementById('monitor-status').innerHTML = `
+                    <span class="status-indicator status-offline"></span>
+                    Offline
+                `;
+                console.error('Accuracy monitor error:', error);
+            }
+        }
+        
+        // Refresh all data
+        async function refreshData() {
+            await Promise.all([
+                fetchTradingEngineStatus(),
+                fetchPortfolioData(),
+                fetchAccuracyMonitorStatus()
+            ]);
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            refreshData();
+            
+            // Auto-refresh every 10 seconds
+            setInterval(refreshData, 10000);
+        });
+    </script>
+</body>
+</html>

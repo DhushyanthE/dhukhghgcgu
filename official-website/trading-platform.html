@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💎 Kontour Coin Trading Platform - Advanced AI-Powered Trading</title>
+    <meta name="description" content="Trade Kontour Coin with AI-powered algorithms, quantum-secured transactions, and real-time Silicon Valley market data.">
+    
+    <!-- Fonts and Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Chart.js and Socket.io -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/socket.io-client@4.7.2/dist/socket.io.min.js"></script>
+    
+    <style>
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --accent-color: #f093fb;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --error-color: #ef4444;
+            --dark-bg: #0f0f23;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 50%, #2d1b69 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .trading-container {
+            display: grid;
+            grid-template-columns: 300px 1fr 350px;
+            grid-template-rows: 60px 1fr;
+            height: 100vh;
+            gap: 1px;
+            background: var(--border-color);
+        }
+
+        /* Header */
+        .trading-header {
+            grid-column: 1 / -1;
+            background: var(--dark-bg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        .stat-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .wallet-balance {
+            background: var(--card-bg);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: var(--dark-bg);
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .market-list {
+            list-style: none;
+        }
+
+        .market-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            margin-bottom: 0.5rem;
+        }
+
+        .market-item:hover {
+            background: var(--card-bg);
+        }
+
+        .market-item.active {
+            background: var(--primary-color);
+        }
+
+        .market-symbol {
+            font-weight: 600;
+        }
+
+        .market-price {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+        }
+
+        .market-change {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .positive {
+            color: var(--success-color);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .negative {
+            color: var(--error-color);
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        /* Main Trading Area */
+        .trading-main {
+            background: var(--dark-bg);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chart-container {
+            flex: 1;
+            padding: 1rem;
+            position: relative;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .chart-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .chart-controls {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chart-btn {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.875rem;
+        }
+
+        .chart-btn.active,
+        .chart-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        #tradingChart {
+            height: 400px;
+        }
+
+        .order-book-section {
+            height: 300px;
+            padding: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .order-book {
+            height: 100%;
+            overflow-y: auto;
+        }
+
+        .order-book-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        .order-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1rem;
+            padding: 0.25rem 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+        }
+
+        .buy-order {
+            color: var(--success-color);
+        }
+
+        .sell-order {
+            color: var(--error-color);
+        }
+
+        /* Trading Panel */
+        .trading-panel {
+            background: var(--dark-bg);
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .panel-tabs {
+            display: flex;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .tab-btn {
+            background: transparent;
+            color: var(--text-secondary);
+            border: none;
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            transition: color 0.2s ease;
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab-btn.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .order-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        .form-input {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.75rem;
+            border-radius: 6px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .order-type-selector {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .order-type-btn {
+            flex: 1;
+            background: var(--card-bg);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            padding: 0.75rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .order-type-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .buy-btn {
+            background: var(--success-color);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .buy-btn:hover {
+            background: #059669;
+        }
+
+        .sell-btn {
+            background: var(--error-color);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .sell-btn:hover {
+            background: #dc2626;
+        }
+
+        .ai-section {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .ai-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .ai-indicator {
+            width: 8px;
+            height: 8px;
+            background: var(--success-color);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .ai-recommendation {
+            background: rgba(102, 126, 234, 0.1);
+            border: 1px solid var(--primary-color);
+            border-radius: 6px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .ai-confidence {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+
+        .portfolio-section {
+            margin-top: 1rem;
+        }
+
+        .portfolio-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .portfolio-symbol {
+            font-weight: 600;
+        }
+
+        .portfolio-amount {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+        }
+
+        .portfolio-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .trading-container {
+                grid-template-columns: 250px 1fr 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .trading-container {
+                grid-template-columns: 1fr;
+                grid-template-rows: 60px auto auto auto;
+            }
+            
+            .sidebar,
+            .trading-panel {
+                height: auto;
+                max-height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="trading-container">
+        <!-- Header -->
+        <header class="trading-header">
+            <div class="logo">💎 Kontour Trading</div>
+            
+            <div class="header-stats">
+                <div class="stat-item">
+                    <div class="stat-label">KTR Price</div>
+                    <div class="stat-value" id="headerPrice">$1.25</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">24h Change</div>
+                    <div class="stat-value positive" id="headerChange">+5.67%</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Volume</div>
+                    <div class="stat-value" id="headerVolume">$15.2M</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">AI Agents</div>
+                    <div class="stat-value" id="headerAgents">67 Active</div>
+                </div>
+            </div>
+            
+            <div class="user-menu">
+                <div class="wallet-balance">
+                    Balance: <span id="walletBalance">$10,000.00</span>
+                </div>
+                <button class="cta-button">
+                    <i class="fas fa-user"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Sidebar - Market List -->
+        <aside class="sidebar">
+            <h3 style="margin-bottom: 1rem; color: var(--text-secondary);">Markets</h3>
+            <ul class="market-list" id="marketList">
+                <li class="market-item active" data-symbol="KTR/USD">
+                    <div>
+                        <div class="market-symbol">KTR/USD</div>
+                        <div class="market-price">$1.25</div>
+                    </div>
+                    <div class="market-change positive">+5.67%</div>
+                </li>
+                <li class="market-item" data-symbol="KTR/BTC">
+                    <div>
+                        <div class="market-symbol">KTR/BTC</div>
+                        <div class="market-price">0.0000276</div>
+                    </div>
+                    <div class="market-change positive">+2.34%</div>
+                </li>
+                <li class="market-item" data-symbol="KTR/ETH">
+                    <div>
+                        <div class="market-symbol">KTR/ETH</div>
+                        <div class="market-price">0.000361</div>
+                    </div>
+                    <div class="market-change negative">-1.23%</div>
+                </li>
+                <li class="market-item" data-symbol="BTC/USD">
+                    <div>
+                        <div class="market-symbol">BTC/USD</div>
+                        <div class="market-price">$45,234</div>
+                    </div>
+                    <div class="market-change positive">+2.34%</div>
+                </li>
+                <li class="market-item" data-symbol="ETH/USD">
+                    <div>
+                        <div class="market-symbol">ETH/USD</div>
+                        <div class="market-price">$3,456</div>
+                    </div>
+                    <div class="market-change negative">-1.23%</div>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Trading Area -->
+        <main class="trading-main">
+            <!-- Chart Section -->
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h2 class="chart-title">KTR/USD</h2>
+                    <div class="chart-controls">
+                        <button class="chart-btn" data-timeframe="1m">1m</button>
+                        <button class="chart-btn" data-timeframe="5m">5m</button>
+                        <button class="chart-btn" data-timeframe="15m">15m</button>
+                        <button class="chart-btn active" data-timeframe="1h">1h</button>
+                        <button class="chart-btn" data-timeframe="4h">4h</button>
+                        <button class="chart-btn" data-timeframe="1d">1d</button>
+                    </div>
+                </div>
+                <canvas id="tradingChart"></canvas>
+            </div>
+
+            <!-- Order Book -->
+            <div class="order-book-section">
+                <h3 style="margin-bottom: 1rem; color: var(--text-secondary);">Order Book</h3>
+                <div class="order-book">
+                    <div class="order-book-header">
+                        <div>Price (USD)</div>
+                        <div>Amount (KTR)</div>
+                        <div>Total (USD)</div>
+                    </div>
+                    <div id="orderBookContent">
+                        <!-- Order book data will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Trading Panel -->
+        <aside class="trading-panel">
+            <div class="panel-tabs">
+                <button class="tab-btn active" data-tab="spot">Spot</button>
+                <button class="tab-btn" data-tab="ai">AI Trade</button>
+                <button class="tab-btn" data-tab="portfolio">Portfolio</button>
+            </div>
+
+            <!-- Spot Trading Tab -->
+            <div class="tab-content active" id="spotTab">
+                <div class="order-type-selector">
+                    <button class="order-type-btn active" data-type="market">Market</button>
+                    <button class="order-type-btn" data-type="limit">Limit</button>
+                    <button class="order-type-btn" data-type="stop">Stop</button>
+                </div>
+
+                <form class="order-form" id="buyForm">
+                    <div class="form-group">
+                        <label class="form-label">Amount (KTR)</label>
+                        <input type="number" class="form-input" placeholder="0.00" id="buyAmount">
+                    </div>
+                    <div class="form-group" id="limitPriceGroup" style="display: none;">
+                        <label class="form-label">Price (USD)</label>
+                        <input type="number" class="form-input" placeholder="0.00" id="buyPrice">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Total (USD)</label>
+                        <input type="number" class="form-input" placeholder="0.00" id="buyTotal" readonly>
+                    </div>
+                    <button type="submit" class="buy-btn">
+                        <i class="fas fa-arrow-up"></i>
+                        Buy KTR
+                    </button>
+                </form>
+
+                <form class="order-form" id="sellForm" style="margin-top: 1rem;">
+                    <div class="form-group">
+                        <label class="form-label">Amount (KTR)</label>
+                        <input type="number" class="form-input" placeholder="0.00" id="sellAmount">
+                    </div>
+                    <div class="form-group" id="sellLimitPriceGroup" style="display: none;">
+                        <label class="form-label">Price (USD)</label>
+                        <input type="number" class="form-input" placeholder="0.00" id="sellPrice">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Total (USD)</label>
+                        <input type="number" class="form-input" placeholder="0.00" id="sellTotal" readonly>
+                    </div>
+                    <button type="submit" class="sell-btn">
+                        <i class="fas fa-arrow-down"></i>
+                        Sell KTR
+                    </button>
+                </form>
+            </div>
+
+            <!-- AI Trading Tab -->
+            <div class="tab-content" id="aiTab">
+                <div class="ai-section">
+                    <div class="ai-header">
+                        <div class="ai-indicator"></div>
+                        <h4>AI Trading Assistant</h4>
+                    </div>
+                    
+                    <div class="ai-recommendation">
+                        <strong>Current Recommendation: BUY</strong>
+                        <p>AI analysis suggests a bullish trend based on quantum market indicators and Silicon Valley tech sentiment.</p>
+                        <div class="ai-confidence">Confidence: 87.3%</div>
+                    </div>
+
+                    <button class="buy-btn" style="width: 100%; margin-bottom: 1rem;">
+                        <i class="fas fa-robot"></i>
+                        Execute AI Trade
+                    </button>
+
+                    <div class="form-group">
+                        <label class="form-label">AI Strategy</label>
+                        <select class="form-input">
+                            <option>Conservative Growth</option>
+                            <option>Aggressive Trading</option>
+                            <option>Quantum Arbitrage</option>
+                            <option>DeFi Yield Farming</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Investment Amount</label>
+                        <input type="number" class="form-input" placeholder="$1000.00">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Portfolio Tab -->
+            <div class="tab-content" id="portfolioTab">
+                <div class="portfolio-section">
+                    <h4 style="margin-bottom: 1rem;">Your Portfolio</h4>
+                    
+                    <div class="portfolio-item">
+                        <div>
+                            <div class="portfolio-symbol">KTR</div>
+                            <div class="portfolio-amount">8,000.00</div>
+                        </div>
+                        <div class="portfolio-value">$10,000.00</div>
+                    </div>
+                    
+                    <div class="portfolio-item">
+                        <div>
+                            <div class="portfolio-symbol">BTC</div>
+                            <div class="portfolio-amount">0.2210</div>
+                        </div>
+                        <div class="portfolio-value">$10,000.00</div>
+                    </div>
+                    
+                    <div class="portfolio-item">
+                        <div>
+                            <div class="portfolio-symbol">ETH</div>
+                            <div class="portfolio-amount">2.8945</div>
+                        </div>
+                        <div class="portfolio-value">$10,000.00</div>
+                    </div>
+
+                    <div style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+                        <div class="portfolio-item">
+                            <div class="portfolio-symbol">Total Portfolio Value</div>
+                            <div class="portfolio-value" style="font-size: 1.1rem; font-weight: 600;">$30,000.00</div>
+                        </div>
+                        <div class="portfolio-item">
+                            <div class="portfolio-symbol">24h P&L</div>
+                            <div class="portfolio-value positive">+$1,234.56 (+4.28%)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        /**
+         * Kontour Coin Trading Platform JavaScript
+         * Advanced trading interface with AI integration
+         */
+
+        class TradingPlatform {
+            constructor() {
+                this.apiBaseUrl = 'http://localhost:3002/api';
+                this.socket = null;
+                this.tradingChart = null;
+                this.currentSymbol = 'KTR/USD';
+                this.currentTimeframe = '1h';
+                this.orderBook = { bids: [], asks: [] };
+                this.portfolio = {};
+
+                this.init();
+            }
+
+            async init() {
+                console.log('🚀 Initializing Trading Platform...');
+
+                // Initialize WebSocket
+                this.initWebSocket();
+
+                // Initialize chart
+                this.initTradingChart();
+
+                // Setup event listeners
+                this.setupEventListeners();
+
+                // Load initial data
+                await this.loadMarketData();
+                await this.loadOrderBook();
+                await this.loadPortfolio();
+
+                // Start real-time updates
+                this.startRealTimeUpdates();
+
+                console.log('✅ Trading Platform initialized');
+            }
+
+            initWebSocket() {
+                try {
+                    this.socket = io('http://localhost:3002');
+
+                    this.socket.on('connect', () => {
+                        console.log('🔌 Trading WebSocket connected');
+                        this.socket.emit('subscribe', ['trading', 'orderbook', 'portfolio']);
+                    });
+
+                    this.socket.on('priceUpdate', (data) => {
+                        this.updatePriceDisplay(data);
+                    });
+
+                    this.socket.on('orderBookUpdate', (data) => {
+                        this.updateOrderBook(data);
+                    });
+
+                    this.socket.on('portfolioUpdate', (data) => {
+                        this.updatePortfolio(data);
+                    });
+
+                } catch (error) {
+                    console.error('❌ WebSocket connection failed:', error);
+                }
+            }
+
+            async initTradingChart() {
+                const ctx = document.getElementById('tradingChart');
+                if (!ctx) return;
+
+                try {
+                    const priceData = await this.loadPriceData(this.currentSymbol, this.currentTimeframe);
+
+                    this.tradingChart = new Chart(ctx, {
+                        type: 'line',
+                        data: {
+                            labels: priceData.map(point => new Date(point.timestamp)),
+                            datasets: [{
+                                label: this.currentSymbol,
+                                data: priceData.map(point => ({
+                                    x: point.timestamp,
+                                    y: point.price
+                                })),
+                                borderColor: '#667eea',
+                                backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                                borderWidth: 2,
+                                fill: true,
+                                tension: 0.1,
+                                pointRadius: 0,
+                                pointHoverRadius: 6
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: {
+                                    display: false
+                                }
+                            },
+                            scales: {
+                                x: {
+                                    type: 'time',
+                                    time: {
+                                        unit: this.getTimeUnit(this.currentTimeframe)
+                                    },
+                                    grid: {
+                                        color: 'rgba(255, 255, 255, 0.1)'
+                                    },
+                                    ticks: {
+                                        color: '#a1a1aa'
+                                    }
+                                },
+                                y: {
+                                    position: 'right',
+                                    grid: {
+                                        color: 'rgba(255, 255, 255, 0.1)'
+                                    },
+                                    ticks: {
+                                        color: '#a1a1aa',
+                                        callback: function(value) {
+                                            return '$' + value.toFixed(4);
+                                        }
+                                    }
+                                }
+                            },
+                            interaction: {
+                                intersect: false,
+                                mode: 'index'
+                            }
+                        }
+                    });
+
+                } catch (error) {
+                    console.error('❌ Failed to initialize trading chart:', error);
+                }
+            }
+
+            setupEventListeners() {
+                // Tab switching
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const tabName = e.target.dataset.tab;
+                        this.switchTab(tabName);
+                    });
+                });
+
+                // Chart timeframe buttons
+                document.querySelectorAll('.chart-btn').forEach(btn => {
+                    btn.addEventListener('click', async (e) => {
+                        const timeframe = e.target.dataset.timeframe;
+                        await this.changeTimeframe(timeframe);
+
+                        document.querySelectorAll('.chart-btn').forEach(b => b.classList.remove('active'));
+                        e.target.classList.add('active');
+                    });
+                });
+
+                // Order type buttons
+                document.querySelectorAll('.order-type-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const orderType = e.target.dataset.type;
+                        this.changeOrderType(orderType);
+
+                        document.querySelectorAll('.order-type-btn').forEach(b => b.classList.remove('active'));
+                        e.target.classList.add('active');
+                    });
+                });
+
+                // Market selection
+                document.querySelectorAll('.market-item').forEach(item => {
+                    item.addEventListener('click', async (e) => {
+                        const symbol = e.currentTarget.dataset.symbol;
+                        await this.changeMarket(symbol);
+
+                        document.querySelectorAll('.market-item').forEach(i => i.classList.remove('active'));
+                        e.currentTarget.classList.add('active');
+                    });
+                });
+
+                // Order forms
+                document.getElementById('buyForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.executeBuyOrder();
+                });
+
+                document.getElementById('sellForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.executeSellOrder();
+                });
+
+                // Amount/total calculation
+                document.getElementById('buyAmount').addEventListener('input', () => {
+                    this.calculateBuyTotal();
+                });
+
+                document.getElementById('sellAmount').addEventListener('input', () => {
+                    this.calculateSellTotal();
+                });
+            }
+
+            switchTab(tabName) {
+                document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+                document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
+                document.getElementById(`${tabName}Tab`).classList.add('active');
+            }
+
+            changeOrderType(orderType) {
+                const limitPriceGroup = document.getElementById('limitPriceGroup');
+                const sellLimitPriceGroup = document.getElementById('sellLimitPriceGroup');
+
+                if (orderType === 'limit' || orderType === 'stop') {
+                    limitPriceGroup.style.display = 'flex';
+                    sellLimitPriceGroup.style.display = 'flex';
+                } else {
+                    limitPriceGroup.style.display = 'none';
+                    sellLimitPriceGroup.style.display = 'none';
+                }
+            }
+
+            async changeMarket(symbol) {
+                this.currentSymbol = symbol;
+
+                // Update chart title
+                document.querySelector('.chart-title').textContent = symbol;
+
+                // Reload chart data
+                await this.updateChartData();
+
+                // Reload order book
+                await this.loadOrderBook();
+            }
+
+            async changeTimeframe(timeframe) {
+                this.currentTimeframe = timeframe;
+                await this.updateChartData();
+            }
+
+            async updateChartData() {
+                if (!this.tradingChart) return;
+
+                try {
+                    const priceData = await this.loadPriceData(this.currentSymbol, this.currentTimeframe);
+
+                    this.tradingChart.data.labels = priceData.map(point => new Date(point.timestamp));
+                    this.tradingChart.data.datasets[0].data = priceData.map(point => ({
+                        x: point.timestamp,
+                        y: point.price
+                    }));
+
+                    this.tradingChart.options.scales.x.time.unit = this.getTimeUnit(this.currentTimeframe);
+                    this.tradingChart.update('none');
+
+                } catch (error) {
+                    console.error('❌ Failed to update chart data:', error);
+                }
+            }
+
+            getTimeUnit(timeframe) {
+                const units = {
+                    '1m': 'minute',
+                    '5m': 'minute',
+                    '15m': 'minute',
+                    '1h': 'hour',
+                    '4h': 'hour',
+                    '1d': 'day'
+                };
+                return units[timeframe] || 'hour';
+            }
+
+            async loadPriceData(symbol, timeframe) {
+                try {
+                    // Simulate API call
+                    const points = this.getDataPoints(timeframe);
+                    const data = [];
+                    let price = 1.25;
+
+                    for (let i = 0; i < points; i++) {
+                        price *= (1 + (Math.random() - 0.5) * 0.02);
+                        data.push({
+                            timestamp: Date.now() - (points - i) * this.getTimeInterval(timeframe),
+                            price: price,
+                            volume: 500000 + Math.random() * 200000
+                        });
+                    }
+
+                    return data;
+                } catch (error) {
+                    console.error('❌ Failed to load price data:', error);
+                    return [];
+                }
+            }
+
+            getDataPoints(timeframe) {
+                const points = {
+                    '1m': 60,
+                    '5m': 288,
+                    '15m': 96,
+                    '1h': 24,
+                    '4h': 168,
+                    '1d': 30
+                };
+                return points[timeframe] || 24;
+            }
+
+            getTimeInterval(timeframe) {
+                const intervals = {
+                    '1m': 60000,
+                    '5m': 300000,
+                    '15m': 900000,
+                    '1h': 3600000,
+                    '4h': 14400000,
+                    '1d': 86400000
+                };
+                return intervals[timeframe] || 3600000;
+            }
+
+            async loadMarketData() {
+                try {
+                    const response = await fetch(`${this.apiBaseUrl}/market/overview`);
+                    const data = await response.json();
+
+                    this.updateHeaderStats(data);
+
+                } catch (error) {
+                    console.error('❌ Failed to load market data:', error);
+                }
+            }
+
+            updateHeaderStats(data) {
+                const ktrPrice = data.kontour?.price || 1.25;
+                const ktrChange = data.kontour?.priceChange24h || 5.67;
+                const volume = data.kontour?.volume24h || 15200000;
+
+                document.getElementById('headerPrice').textContent = `$${ktrPrice.toFixed(2)}`;
+                document.getElementById('headerChange').textContent = `${ktrChange > 0 ? '+' : ''}${ktrChange.toFixed(2)}%`;
+                document.getElementById('headerChange').className = ktrChange >= 0 ? 'stat-value positive' : 'stat-value negative';
+                document.getElementById('headerVolume').textContent = this.formatCurrency(volume);
+                document.getElementById('headerAgents').textContent = `${data.ai?.totalAgents || 67} Active`;
+            }
+
+            async loadOrderBook() {
+                try {
+                    // Simulate order book data
+                    this.orderBook = {
+                        bids: this.generateOrderBookSide('bid'),
+                        asks: this.generateOrderBookSide('ask')
+                    };
+
+                    this.updateOrderBookDisplay();
+
+                } catch (error) {
+                    console.error('❌ Failed to load order book:', error);
+                }
+            }
+
+            generateOrderBookSide(side) {
+                const orders = [];
+                const basePrice = 1.25;
+
+                for (let i = 0; i < 10; i++) {
+                    const priceOffset = side === 'bid' ? -i * 0.001 : i * 0.001;
+                    const price = basePrice + priceOffset;
+                    const amount = 1000 + Math.random() * 5000;
+
+                    orders.push({
+                        price: price,
+                        amount: amount,
+                        total: price * amount
+                    });
+                }
+
+                return orders;
+            }
+
+            updateOrderBookDisplay() {
+                const container = document.getElementById('orderBookContent');
+                container.innerHTML = '';
+
+                // Add sell orders (asks) - top to bottom
+                this.orderBook.asks.reverse().forEach(order => {
+                    const row = document.createElement('div');
+                    row.className = 'order-row sell-order';
+                    row.innerHTML = `
+                        <div>$${order.price.toFixed(4)}</div>
+                        <div>${order.amount.toFixed(2)}</div>
+                        <div>$${order.total.toFixed(2)}</div>
+                    `;
+                    container.appendChild(row);
+                });
+
+                // Add spread indicator
+                const spreadRow = document.createElement('div');
+                spreadRow.style.cssText = 'text-align: center; padding: 0.5rem; color: var(--text-secondary); border: 1px solid var(--border-color); margin: 0.5rem 0;';
+                const spread = this.orderBook.asks[0].price - this.orderBook.bids[0].price;
+                spreadRow.textContent = `Spread: $${spread.toFixed(4)}`;
+                container.appendChild(spreadRow);
+
+                // Add buy orders (bids) - top to bottom
+                this.orderBook.bids.forEach(order => {
+                    const row = document.createElement('div');
+                    row.className = 'order-row buy-order';
+                    row.innerHTML = `
+                        <div>$${order.price.toFixed(4)}</div>
+                        <div>${order.amount.toFixed(2)}</div>
+                        <div>$${order.total.toFixed(2)}</div>
+                    `;
+                    container.appendChild(row);
+                });
+            }
+
+            async loadPortfolio() {
+                try {
+                    // Simulate portfolio data
+                    this.portfolio = {
+                        KTR: { amount: 8000, value: 10000 },
+                        BTC: { amount: 0.2210, value: 10000 },
+                        ETH: { amount: 2.8945, value: 10000 },
+                        USD: { amount: 5000, value: 5000 }
+                    };
+
+                    this.updatePortfolioDisplay();
+
+                } catch (error) {
+                    console.error('❌ Failed to load portfolio:', error);
+                }
+            }
+
+            updatePortfolioDisplay() {
+                const totalValue = Object.values(this.portfolio).reduce((sum, asset) => sum + asset.value, 0);
+                document.getElementById('walletBalance').textContent = this.formatCurrency(totalValue);
+            }
+
+            calculateBuyTotal() {
+                const amount = parseFloat(document.getElementById('buyAmount').value) || 0;
+                const price = 1.25; // Current market price
+                const total = amount * price;
+                document.getElementById('buyTotal').value = total.toFixed(2);
+            }
+
+            calculateSellTotal() {
+                const amount = parseFloat(document.getElementById('sellAmount').value) || 0;
+                const price = 1.25; // Current market price
+                const total = amount * price;
+                document.getElementById('sellTotal').value = total.toFixed(2);
+            }
+
+            async executeBuyOrder() {
+                try {
+                    const amount = parseFloat(document.getElementById('buyAmount').value);
+                    const price = 1.25; // Market price
+
+                    if (!amount || amount <= 0) {
+                        alert('Please enter a valid amount');
+                        return;
+                    }
+
+                    // Simulate order execution
+                    console.log(`Executing BUY order: ${amount} KTR at $${price}`);
+
+                    // Show success message
+                    this.showOrderSuccess('BUY', amount, price);
+
+                    // Clear form
+                    document.getElementById('buyForm').reset();
+
+                } catch (error) {
+                    console.error('❌ Failed to execute buy order:', error);
+                    alert('Failed to execute order. Please try again.');
+                }
+            }
+
+            async executeSellOrder() {
+                try {
+                    const amount = parseFloat(document.getElementById('sellAmount').value);
+                    const price = 1.25; // Market price
+
+                    if (!amount || amount <= 0) {
+                        alert('Please enter a valid amount');
+                        return;
+                    }
+
+                    // Simulate order execution
+                    console.log(`Executing SELL order: ${amount} KTR at $${price}`);
+
+                    // Show success message
+                    this.showOrderSuccess('SELL', amount, price);
+
+                    // Clear form
+                    document.getElementById('sellForm').reset();
+
+                } catch (error) {
+                    console.error('❌ Failed to execute sell order:', error);
+                    alert('Failed to execute order. Please try again.');
+                }
+            }
+
+            showOrderSuccess(side, amount, price) {
+                const message = `${side} order executed: ${amount} KTR at $${price.toFixed(4)}`;
+
+                // Create temporary notification
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: var(--success-color);
+                    color: white;
+                    padding: 1rem;
+                    border-radius: 8px;
+                    z-index: 10000;
+                    animation: slideIn 0.3s ease;
+                `;
+                notification.textContent = message;
+
+                document.body.appendChild(notification);
+
+                setTimeout(() => {
+                    notification.remove();
+                }, 3000);
+            }
+
+            startRealTimeUpdates() {
+                // Update prices every 2 seconds
+                setInterval(async () => {
+                    try {
+                        await this.loadMarketData();
+                    } catch (error) {
+                        console.error('❌ Real-time update failed:', error);
+                    }
+                }, 2000);
+
+                // Update order book every 5 seconds
+                setInterval(async () => {
+                    try {
+                        await this.loadOrderBook();
+                    } catch (error) {
+                        console.error('❌ Order book update failed:', error);
+                    }
+                }, 5000);
+            }
+
+            formatCurrency(value) {
+                if (value >= 1e9) {
+                    return `$${(value / 1e9).toFixed(1)}B`;
+                } else if (value >= 1e6) {
+                    return `$${(value / 1e6).toFixed(1)}M`;
+                } else if (value >= 1e3) {
+                    return `$${(value / 1e3).toFixed(1)}K`;
+                }
+                return `$${value.toFixed(2)}`;
+            }
+
+            updatePriceDisplay(data) {
+                // Update real-time price displays
+                this.updateHeaderStats(data);
+            }
+
+            updateOrderBook(data) {
+                this.orderBook = data;
+                this.updateOrderBookDisplay();
+            }
+
+            updatePortfolio(data) {
+                this.portfolio = data;
+                this.updatePortfolioDisplay();
+            }
+        }
+
+        // Initialize trading platform when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            window.tradingPlatform = new TradingPlatform();
+        });
+
+        // Add CSS animation for notifications
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

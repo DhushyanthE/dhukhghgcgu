@@ -1,0 +1,19 @@
+[
+  "function token() view returns (address)",
+  "function owner() view returns (address)",
+  "function pricePerRequest() view returns (uint256)",
+  "function nextRequestId() view returns (uint256)",
+  "function requests(uint256) view returns (address user, string prompt, bool fulfilled, string answer)",
+  "function requestChat(string calldata prompt) external",
+  "event ChatRequested(uint256 indexed id, address indexed user, string prompt)",
+  "event ChatFulfilled(uint256 indexed id, string answer)"
+][
+  "function token() view returns (address)",
+  "function owner() view returns (address)",
+  "function pricePerRequest() view returns (uint256)",
+  "function nextRequestId() view returns (uint256)",
+  "function requests(uint256) view returns (address user, string prompt, bool fulfilled, string answer)",
+  "function requestChat(string calldata prompt) external",
+  "event ChatRequested(uint256 indexed id, address indexed user, string prompt)",
+  "event ChatFulfilled(uint256 indexed id, string answer)"
+]

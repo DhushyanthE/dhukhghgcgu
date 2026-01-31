@@ -1,0 +1,307 @@
+<!-- Wallet Component -->
+<section id="wallet" class="wallet-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>💎 Kontour Wallet</h2>
+            <p>Secure multi-chain wallet with advanced swap functionality</p>
+        </div>
+        
+        <div class="wallet-container">
+            <!-- Wallet Overview -->
+            <div class="wallet-overview">
+                <div class="wallet-header">
+                    <div class="wallet-info">
+                        <div class="wallet-address">
+                            <span class="address-label">Wallet Address:</span>
+                            <span class="address-value" id="wallet-address">0x742d...4f8a</span>
+                            <button class="copy-btn" onclick="copyAddress()">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                        <div class="wallet-balance">
+                            <div class="total-value">
+                                <span class="value-label">Total Portfolio Value</span>
+                                <span class="value-amount" id="total-value">$24,567.89</span>
+                                <span class="value-change positive" id="value-change">+5.67%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="wallet-actions">
+                        <button class="btn btn-primary" onclick="showSendModal()">
+                            <i class="fas fa-paper-plane"></i>
+                            Send
+                        </button>
+                        <button class="btn btn-secondary" onclick="showReceiveModal()">
+                            <i class="fas fa-qrcode"></i>
+                            Receive
+                        </button>
+                        <button class="btn btn-accent" onclick="showSwapModal()">
+                            <i class="fas fa-exchange-alt"></i>
+                            Swap
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Token Balances -->
+                <div class="token-balances">
+                    <h3>Token Balances</h3>
+                    <div class="tokens-list" id="tokens-list">
+                        <!-- Tokens will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Swap Interface -->
+            <div class="swap-interface">
+                <div class="swap-header">
+                    <h3>🔄 Token Swap</h3>
+                    <div class="swap-settings">
+                        <button class="settings-btn" onclick="showSwapSettings()">
+                            <i class="fas fa-cog"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="swap-form">
+                    <div class="swap-input-group">
+                        <label>From</label>
+                        <div class="token-input">
+                            <select class="token-select" id="from-token">
+                                <option value="ETH">ETH - Ethereum</option>
+                                <option value="KONTOUR">KONTOUR - Kontour Coin</option>
+                                <option value="BTC">BTC - Bitcoin</option>
+                                <option value="USDC">USDC - USD Coin</option>
+                                <option value="USDT">USDT - Tether</option>
+                                <option value="SOL">SOL - Solana</option>
+                            </select>
+                            <input type="number" class="amount-input" id="from-amount" placeholder="0.0" oninput="updateSwapQuote()">
+                        </div>
+                        <div class="token-balance">
+                            Balance: <span id="from-balance">2.5 ETH</span>
+                            <button class="max-btn" onclick="setMaxAmount()">MAX</button>
+                        </div>
+                    </div>
+                    
+                    <div class="swap-arrow">
+                        <button class="swap-direction-btn" onclick="swapTokens()">
+                            <i class="fas fa-arrow-down"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="swap-input-group">
+                        <label>To</label>
+                        <div class="token-input">
+                            <select class="token-select" id="to-token">
+                                <option value="KONTOUR">KONTOUR - Kontour Coin</option>
+                                <option value="ETH">ETH - Ethereum</option>
+                                <option value="BTC">BTC - Bitcoin</option>
+                                <option value="USDC">USDC - USD Coin</option>
+                                <option value="USDT">USDT - Tether</option>
+                                <option value="SOL">SOL - Solana</option>
+                            </select>
+                            <input type="number" class="amount-input" id="to-amount" placeholder="0.0" readonly>
+                        </div>
+                        <div class="token-balance">
+                            Balance: <span id="to-balance">1000.0 KONTOUR</span>
+                        </div>
+                    </div>
+                    
+                    <div class="swap-details" id="swap-details" style="display: none;">
+                        <div class="detail-row">
+                            <span>Rate:</span>
+                            <span id="swap-rate">1 ETH = 32.58 KONTOUR</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Fee (0.3%):</span>
+                            <span id="swap-fee">$7.37</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Price Impact:</span>
+                            <span id="price-impact" class="positive">0.1%</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Minimum Received:</span>
+                            <span id="minimum-received">32.42 KONTOUR</span>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary swap-btn" id="swap-btn" onclick="executeSwap()" disabled>
+                        Enter Amount
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Transaction History -->
+        <div class="transaction-history">
+            <div class="history-header">
+                <h3>Recent Transactions</h3>
+                <button class="btn btn-secondary" onclick="showAllTransactions()">
+                    View All
+                </button>
+            </div>
+            <div class="transactions-list" id="transactions-list">
+                <!-- Transactions will be populated by JavaScript -->
+            </div>
+        </div>
+        
+        <!-- DeFi Pools -->
+        <div class="defi-section">
+            <div class="defi-header">
+                <h3>🏦 DeFi Pools</h3>
+                <p>Earn rewards by providing liquidity</p>
+            </div>
+            <div class="pools-grid" id="pools-grid">
+                <!-- Pools will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Swap Modal -->
+<div id="swap-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>🔄 Confirm Swap</h3>
+            <button class="close-btn" onclick="closeSwapModal()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="swap-summary">
+                <div class="swap-from">
+                    <div class="token-info">
+                        <span class="token-amount" id="modal-from-amount">1.5</span>
+                        <span class="token-symbol" id="modal-from-token">ETH</span>
+                    </div>
+                    <div class="token-value" id="modal-from-value">$3,685.17</div>
+                </div>
+                <div class="swap-arrow-modal">
+                    <i class="fas fa-arrow-down"></i>
+                </div>
+                <div class="swap-to">
+                    <div class="token-info">
+                        <span class="token-amount" id="modal-to-amount">48.87</span>
+                        <span class="token-symbol" id="modal-to-token">KONTOUR</span>
+                    </div>
+                    <div class="token-value" id="modal-to-value">$3,677.80</div>
+                </div>
+            </div>
+            
+            <div class="swap-details-modal">
+                <div class="detail-row">
+                    <span>Exchange Rate:</span>
+                    <span id="modal-rate">1 ETH = 32.58 KONTOUR</span>
+                </div>
+                <div class="detail-row">
+                    <span>Network Fee:</span>
+                    <span id="modal-gas">~$12.50</span>
+                </div>
+                <div class="detail-row">
+                    <span>Platform Fee:</span>
+                    <span id="modal-platform-fee">$7.37 (0.3%)</span>
+                </div>
+                <div class="detail-row total">
+                    <span>Total Cost:</span>
+                    <span id="modal-total">$3,705.04</span>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeSwapModal()">
+                Cancel
+            </button>
+            <button class="btn btn-primary" onclick="confirmSwap()">
+                <i class="fas fa-exchange-alt"></i>
+                Confirm Swap
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Send Modal -->
+<div id="send-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>📤 Send Tokens</h3>
+            <button class="close-btn" onclick="closeSendModal()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="send-form">
+                <div class="form-group">
+                    <label>Token</label>
+                    <select class="token-select" id="send-token">
+                        <option value="KONTOUR">KONTOUR - Kontour Coin</option>
+                        <option value="ETH">ETH - Ethereum</option>
+                        <option value="BTC">BTC - Bitcoin</option>
+                        <option value="USDC">USDC - USD Coin</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Recipient Address</label>
+                    <input type="text" class="address-input" id="recipient-address" placeholder="0x...">
+                </div>
+                <div class="form-group">
+                    <label>Amount</label>
+                    <div class="amount-input-group">
+                        <input type="number" class="amount-input" id="send-amount" placeholder="0.0">
+                        <button class="max-btn" onclick="setSendMaxAmount()">MAX</button>
+                    </div>
+                    <div class="balance-info">
+                        Available: <span id="send-available">1000.0 KONTOUR</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeSendModal()">
+                Cancel
+            </button>
+            <button class="btn btn-primary" onclick="confirmSend()">
+                <i class="fas fa-paper-plane"></i>
+                Send
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Receive Modal -->
+<div id="receive-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>📥 Receive Tokens</h3>
+            <button class="close-btn" onclick="closeReceiveModal()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="receive-info">
+                <div class="qr-code">
+                    <div class="qr-placeholder">
+                        <i class="fas fa-qrcode"></i>
+                        <p>QR Code</p>
+                    </div>
+                </div>
+                <div class="address-info">
+                    <label>Your Wallet Address</label>
+                    <div class="address-display">
+                        <span id="receive-address">0x742d35Cc6Db4e4532d467a5F8a7b4f8a</span>
+                        <button class="copy-btn" onclick="copyReceiveAddress()">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <p class="address-note">
+                        Send only supported tokens to this address. Sending unsupported tokens may result in permanent loss.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-primary" onclick="closeReceiveModal()">
+                Done
+            </button>
+        </div>
+    </div>
+</div>

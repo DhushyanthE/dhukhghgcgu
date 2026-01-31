@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  # Quantum API service
+  quantum-api:
+    build:
+      context: ./quantum
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # Off-chain worker
+  worker:
+    build:
+      context: ./worker
+      dockerfile: Dockerfile
+    depends_on:
+      quantum-api:
+        condition: service_healthy
+    environment:
+      - RPC_URL=${RPC_URL}
+      - PRIVATE_KEY=${PRIVATE_KEY}
+      - CHAT_ADDRESS=${CHAT_ADDRESS}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - QUANTUM_API_URL=http://quantum-api:5000/api
+    restart: unless-stopped
+
+  # Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:80"
+    environment:
+      - REACT_APP_KTC_ADDRESS=${KTC_ADDRESS}
+      - REACT_APP_CHAT_ADDRESS=${CHAT_ADDRESS}
+    restart: unless-stopped
+    depends_on:
+      - worker

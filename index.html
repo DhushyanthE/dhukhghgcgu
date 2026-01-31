@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontour Coin - Quantum-Enhanced Cryptocurrency Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero h1::first-letter {
+            font-size: 1.2em;
+            color: #9f7aea;
+            text-shadow: 0 0 20px rgba(159, 122, 234, 0.8);
+            animation: gemGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes gemGlow {
+            from {
+                text-shadow: 0 0 20px rgba(159, 122, 234, 0.8);
+            }
+            to {
+                text-shadow: 0 0 30px rgba(159, 122, 234, 1), 0 0 40px rgba(159, 122, 234, 0.6);
+            }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: #667eea;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: #667eea;
+        }
+        
+        .features {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .dashboard-preview {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .pathway-section {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .pathway-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #333;
+            text-align: center;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .dashboard-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .dashboard-link {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dashboard-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .dashboard-link:hover::before {
+            left: 100%;
+        }
+
+        .dashboard-link:hover {
+            transform: translateY(-5px);
+            color: white;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .dashboard-link h3,
+        .dashboard-link h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .dashboard-link p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .footer {
+            background: #333;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            margin-top: 1rem;
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #4CAF50;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+    <script>
+        // Auto-redirect to website directory after 3 seconds
+        setTimeout(function() {
+            window.location.href = 'website/index.html';
+        }, 3000);
+    </script>
+</head>
+<body>
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>💎 Kontour Coin</h1>
+                <p>The Future of Quantum-Enhanced Cryptocurrency Platform</p>
+                <p>Advanced AI • Quantum Security • Multi-Chain Support • Real-time Analytics</p>
+                
+                <div class="cta-buttons">
+                    <a href="website/index.html" class="btn btn-primary">💎 Enter Platform</a>
+                    <a href="website/index.html#wallet" class="btn btn-secondary">💰 Wallet</a>
+                    <a href="website/index.html#workflow-dashboard" class="btn btn-secondary">🔄 Workflows</a>
+                    <a href="website/index.html#roadmap" class="btn btn-secondary">🗺️ Roadmap</a>
+                </div>
+
+                <div class="status-indicator">
+                    <div class="status-dot"></div>
+                    <span>Platform Online • All Systems Operational</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Revolutionary Features</h2>
+            <p class="section-subtitle">
+                Experience the next generation of cryptocurrency technology with quantum-enhanced security and AI-powered intelligence
+            </p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚛️</div>
+                    <h3>Quantum Security</h3>
+                    <p>Advanced quantum-resistant encryption algorithms protect your assets against future quantum computing threats</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h3>AI-Powered Trading</h3>
+                    <p>Neural networks and machine learning algorithms provide intelligent market analysis and automated trading strategies</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <h3>Multi-Chain Support</h3>
+                    <p>Seamlessly interact with Solana, Ethereum, and other major blockchain networks from a single platform</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Real-time Analytics</h3>
+                    <p>Advanced data processing and visualization tools provide deep insights into market trends and portfolio performance</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>Agentic AI</h3>
+                    <p>Autonomous AI agents handle complex tasks, optimize strategies, and provide 24/7 market monitoring</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Enterprise Security</h3>
+                    <p>Bank-grade security with multi-factor authentication, cold storage, and advanced threat detection</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="dashboard-preview">
+        <div class="container">
+            <h2 class="section-title">Platform Navigation Pathways</h2>
+            <p class="section-subtitle">
+                Explore the complete Kontour Coin ecosystem through organized pathways
+            </p>
+
+            <!-- Main Platform Access -->
+            <div class="pathway-section">
+                <h3 class="pathway-title">🚀 Main Platform Access</h3>
+                <div class="dashboard-links">
+                    <a href="http://localhost:3001" class="dashboard-link">
+                        <h4>🌐 Next.js Web Application</h4>
+                        <p>Full-featured React app with wallet integration</p>
+                    </a>
+
+                    <a href="demo-dashboard.html" class="dashboard-link">
+                        <h4>📊 System Dashboard</h4>
+                        <p>Real-time monitoring and system status</p>
+                    </a>
+
+                    <a href="deployment-status.html" class="dashboard-link">
+                        <h4>🔧 Deployment Status</h4>
+                        <p>Service health and deployment monitoring</p>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Core Services Pathway -->
+            <div class="pathway-section">
+                <h3 class="pathway-title">⚙️ Core Services</h3>
+                <div class="dashboard-links">
+                    <a href="http://localhost:8080" class="dashboard-link">
+                        <h4>🌉 API Gateway</h4>
+                        <p>Central API routing and management</p>
+                    </a>
+
+                    <a href="/api/health" class="dashboard-link">
+                        <h4>⚡ Health Check API</h4>
+                        <p>System health monitoring endpoint</p>
+                    </a>
+
+                    <a href="/api/dashboard/enhanced" class="dashboard-link">
+                        <h4>📈 Dashboard API</h4>
+                        <p>Real-time metrics and analytics</p>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Blockchain & Crypto Pathway -->
+            <div class="pathway-section">
+                <h3 class="pathway-title">⛓️ Blockchain & Cryptocurrency</h3>
+                <div class="dashboard-links">
+                    <a href="http://localhost:3001/wallet" class="dashboard-link">
+                        <h4>💼 Wallet Interface</h4>
+                        <p>Manage your Kontour Coin wallet</p>
+                    </a>
+
+                    <a href="http://localhost:3001/explorer" class="dashboard-link">
+                        <h4>🔍 Block Explorer</h4>
+                        <p>Explore blockchain transactions</p>
+                    </a>
+
+                    <a href="http://localhost:3001/transactions" class="dashboard-link">
+                        <h4>📋 Transaction History</h4>
+                        <p>View transaction records</p>
+                    </a>
+                </div>
+            </div>
+
+            <!-- AI & Quantum Pathway -->
+            <div class="pathway-section">
+                <h3 class="pathway-title">🧠 AI & Quantum Computing</h3>
+                <div class="dashboard-links">
+                    <a href="http://localhost:8009" class="dashboard-link">
+                        <h4>⚡ Enhanced Workflow Service</h4>
+                        <p>Advanced workflow orchestration</p>
+                    </a>
+
+                    <a href="http://localhost:8001" class="dashboard-link">
+                        <h4>⚛️ Quantum Service</h4>
+                        <p>Quantum computing experiments</p>
+                    </a>
+
+                    <a href="http://localhost:8002" class="dashboard-link">
+                        <h4>🧠 AI Service</h4>
+                        <p>Machine learning and neural networks</p>
+                    </a>
+
+                    <a href="http://localhost:8030" class="dashboard-link">
+                        <h4>📡 Real-time Service</h4>
+                        <p>WebSocket and live data streaming</p>
+                    </a>
+
+                    <a href="http://localhost:8070" class="dashboard-link">
+                        <h4>🤖 AI Agent Service</h4>
+                        <p>Autonomous AI agents</p>
+                    </a>
+
+                    <a href="ai-agent-dashboard.html" class="dashboard-link">
+                        <h4>🧠 AI Agent Dashboard</h4>
+                        <p>Manage and monitor AI agents</p>
+                    </a>
+
+                    <a href="web3-ai-workflow-dashboard.html" class="dashboard-link">
+                        <h4>🌐 Web3 AI Workflow</h4>
+                        <p>Blockchain AI automation</p>
+                    </a>
+
+                    <a href="http://localhost:8090" class="dashboard-link">
+                        <h4>⚡ Web3 AI Service</h4>
+                        <p>Blockchain workflow API</p>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Data & Analytics Pathway -->
+            <div class="pathway-section">
+                <h3 class="pathway-title">📊 Data & Analytics</h3>
+                <div class="dashboard-links">
+                    <a href="http://localhost:8040" class="dashboard-link">
+                        <h4>📈 Big Data Service</h4>
+                        <p>Large-scale data processing</p>
+                    </a>
+
+                    <a href="http://localhost:8050" class="dashboard-link">
+                        <h4>🧠 Neural Network Service</h4>
+                        <p>Deep learning models</p>
+                    </a>
+
+                    <a href="http://localhost:8060" class="dashboard-link">
+                        <h4>🌐 IoT Processing</h4>
+                        <p>Internet of Things data</p>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Development & Integration Pathway -->
+            <div class="pathway-section">
+                <h3 class="pathway-title">🛠️ Development & Integration</h3>
+                <div class="dashboard-links">
+                    <a href="http://localhost:3001/workflow" class="dashboard-link">
+                        <h4>⚡ Workflow Builder</h4>
+                        <p>Create and manage workflows</p>
+                    </a>
+
+                    <a href="http://localhost:8529" class="dashboard-link">
+                        <h4>🗄️ ArangoDB</h4>
+                        <p>Multi-model database</p>
+                    </a>
+
+                    <a href="http://localhost:7077" class="dashboard-link">
+                        <h4>⚡ Apache Spark</h4>
+                        <p>Distributed computing cluster</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Kontour Coin. Advanced Quantum-Enhanced Cryptocurrency Platform.</p>
+            <p>Built with React, Next.js, Solana, Ethereum, and Quantum AI Technology</p>
+        </div>
+    </footer>
+
+    <script>
+        // Add some interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate feature cards on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe all feature cards
+            document.querySelectorAll('.feature-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>

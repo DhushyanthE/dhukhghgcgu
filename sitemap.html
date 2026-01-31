@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontour Coin - Complete Platform Sitemap</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .sitemap-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .pathway-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .pathway-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        .pathway-icon {
+            font-size: 2rem;
+            margin-right: 1rem;
+        }
+        
+        .pathway-title {
+            font-size: 1.5rem;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .pathway-links {
+            list-style: none;
+        }
+        
+        .pathway-links li {
+            margin-bottom: 0.8rem;
+            padding: 0.8rem;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .pathway-links li:hover {
+            background: rgba(102, 126, 234, 0.2);
+            transform: translateX(5px);
+        }
+        
+        .pathway-links a {
+            text-decoration: none;
+            color: #667eea;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .pathway-links a:hover {
+            color: #5a67d8;
+        }
+        
+        .link-description {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 0.3rem;
+        }
+        
+        .status-badge {
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .status-running {
+            background: #48bb78;
+            color: white;
+        }
+        
+        .status-development {
+            background: #ed8936;
+            color: white;
+        }
+        
+        .status-planned {
+            background: #a0aec0;
+            color: white;
+        }
+        
+        .breadcrumb {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .breadcrumb a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        .search-box {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        @media (max-width: 768px) {
+            .sitemap-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💎 Kontour Coin Platform Sitemap</h1>
+            <p>Complete navigation pathways and service architecture</p>
+        </div>
+        
+        <div class="breadcrumb">
+            <a href="index.html">🏠 Home</a> / <a href="demo-dashboard.html">📊 Dashboard</a> / 🗺️ Sitemap
+        </div>
+        
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 Search pathways, services, or features..." onkeyup="filterPathways()">
+        </div>
+        
+        <div class="sitemap-grid">
+            <!-- Main Platform Access -->
+            <div class="pathway-card" data-category="platform">
+                <div class="pathway-header">
+                    <div class="pathway-icon">🚀</div>
+                    <div class="pathway-title">Main Platform Access</div>
+                </div>
+                <ul class="pathway-links">
+                    <li>
+                        <a href="http://localhost:3001">
+                            Next.js Web Application
+                            <span class="status-badge status-running">RUNNING</span>
+                        </a>
+                        <div class="link-description">Full-featured React app with wallet integration</div>
+                    </li>
+                    <li>
+                        <a href="demo-dashboard.html">
+                            System Dashboard
+                            <span class="status-badge status-running">RUNNING</span>
+                        </a>
+                        <div class="link-description">Real-time monitoring and system status</div>
+                    </li>
+                    <li>
+                        <a href="deployment-status.html">
+                            Deployment Status
+                            <span class="status-badge status-running">RUNNING</span>
+                        </a>
+                        <div class="link-description">Service health and deployment monitoring</div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Core Services -->
+            <div class="pathway-card" data-category="services">
+                <div class="pathway-header">
+                    <div class="pathway-icon">⚙️</div>
+                    <div class="pathway-title">Core Services</div>
+                </div>
+                <ul class="pathway-links">
+                    <li>
+                        <a href="http://localhost:8080">
+                            API Gateway
+                            <span class="status-badge status-development">DEV</span>
+                        </a>
+                        <div class="link-description">Central API routing and management</div>
+                    </li>
+                    <li>
+                        <a href="http://localhost:3001/api/health">
+                            Health Check API
+                            <span class="status-badge status-running">RUNNING</span>
+                        </a>
+                        <div class="link-description">System health monitoring endpoint</div>
+                    </li>
+                    <li>
+                        <a href="http://localhost:3001/api/dashboard/enhanced">
+                            Dashboard API
+                            <span class="status-badge status-running">RUNNING</span>
+                        </a>
+                        <div class="link-description">Real-time metrics and analytics</div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Blockchain & Cryptocurrency -->
+            <div class="pathway-card" data-category="blockchain">
+                <div class="pathway-header">
+                    <div class="pathway-icon">⛓️</div>
+                    <div class="pathway-title">Blockchain & Cryptocurrency</div>
+                </div>
+                <ul class="pathway-links">
+                    <li>
+                        <a href="http://localhost:3001/wallet">
+                            Wallet Interface
+                            <span class="status-badge status-running">RUNNING</span>
+                        </a>
+                        <div class="link-description">Manage your Kontour Coin wallet</div>
+                    </li>
+                    <li>
+                        <a href="http://localhost:3001/explorer">
+                            Block Explorer
+                            <span class="status-badge status-development">DEV</span>
+                        </a>
+                        <div class="link-description">Explore blockchain transactions</div>
+                    </li>
+                    <li>
+                        <a href="http://localhost:3001/transactions">
+                            Transaction History
+                            <span class="status-badge status-running">RUNNING</span>
+                        </a>
+                        <div class="link-description">View transaction records</div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- AI & Quantum Computing -->
+            <div class="pathway-card" data-category="ai">
+                <div class="pathway-header">
+                    <div class="pathway-icon">🧠</div>
+                    <div class="pathway-title">AI & Quantum Computing</div>
+                </div>
+                <ul class="pathway-links">
+                    <li>
+                        <a href="http://localhost:3001/ai-lab">
+                            AI Laboratory
+                            <span class="status-badge status-development">DEV</span>
+                        </a>
+                        <div class="link-description">Neural networks and machine learning</div>
+                    </li>
+                    <li>
+                        <a href="http://localhost:3001/quantum">
+                            Quantum Dashboard
+                            <span class="status-badge status-development">DEV</span>
+                        </a>
+                        <div class="link-description">Quantum computing interface</div>
+                    </li>
+                    <li>
+                        <a href="http://localhost:8070">
+                            Agentic AI Service
+                            <span class="status-badge status-planned">PLANNED</span>
+                        </a>
+                        <div class="link-description">Autonomous AI agents</div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Data & Analytics -->
+            <div class="pathway-card" data-category="data">
+                <div class="pathway-header">
+                    <div class="pathway-icon">📊</div>
+                    <div class="pathway-title">Data & Analytics</div>
+                </div>
+                <ul class="pathway-links">
+                    <li>
+                        <a href="http://localhost:8040">
+                            Big Data Service
+                            <span class="status-badge status-planned">PLANNED</span>
+                        </a>
+                        <div class="link-description">Large-scale data processing</div>
+                    </li>
+                    <li>
+                        <a href="http://localhost:8050">
+                            Neural Network Service
+                            <span class="status-badge status-planned">PLANNED</span>
+                        </a>
+                        <div class="link-description">Deep learning models</div>
+                    </li>
+                    <li>
+                        <a href="http://localhost:8060">
+                            IoT Processing
+                            <span class="status-badge status-planned">PLANNED</span>
+                        </a>
+                        <div class="link-description">Internet of Things data</div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Development & Integration -->
+            <div class="pathway-card" data-category="development">
+                <div class="pathway-header">
+                    <div class="pathway-icon">🛠️</div>
+                    <div class="pathway-title">Development & Integration</div>
+                </div>
+                <ul class="pathway-links">
+                    <li>
+                        <a href="http://localhost:3001/workflow">
+                            Workflow Builder
+                            <span class="status-badge status-development">DEV</span>
+                        </a>
+                        <div class="link-description">Create and manage workflows</div>
+                    </li>
+                    <li>
+                        <a href="http://localhost:8529">
+                            ArangoDB
+                            <span class="status-badge status-planned">PLANNED</span>
+                        </a>
+                        <div class="link-description">Multi-model database</div>
+                    </li>
+                    <li>
+                        <a href="http://localhost:7077">
+                            Apache Spark
+                            <span class="status-badge status-planned">PLANNED</span>
+                        </a>
+                        <div class="link-description">Distributed computing cluster</div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Project Mariner Ecosystem -->
+            <div class="pathway-card" data-category="mariner">
+                <div class="pathway-header">
+                    <div class="pathway-icon">🚢</div>
+                    <div class="pathway-title">Project Mariner Ecosystem</div>
+                </div>
+                <ul class="pathway-links">
+                    <li>
+                        <a href="http://localhost:4000/graphql">
+                            GraphQL API
+                            <span class="status-badge status-planned">PLANNED</span>
+                        </a>
+                        <div class="link-description">Unified API gateway with subscriptions</div>
+                    </li>
+                    <li>
+                        <a href="http://localhost:3001/chat">
+                            AI Chat Widget
+                            <span class="status-badge status-development">DEV</span>
+                        </a>
+                        <div class="link-description">Real-time ChatGPT integration</div>
+                    </li>
+                    <li>
+                        <a href="http://localhost:3001/genomics">
+                            Genomics Service
+                            <span class="status-badge status-planned">PLANNED</span>
+                        </a>
+                        <div class="link-description">Genomic hash verification</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function filterPathways() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.pathway-card');
+            
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+        
+        // Add click tracking
+        document.querySelectorAll('.pathway-links a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                console.log('Navigating to:', this.href);
+                // You could add analytics tracking here
+            });
+        });
+    </script>
+</body>
+</html>

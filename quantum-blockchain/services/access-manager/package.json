@@ -1,0 +1,23 @@
+{
+  "name": "genomics-access-manager",
+  "version": "1.0.0",
+  "description": "Access Manager Service for Genomics + Blockchain + Quantum + AGI Workflow",
+  "main": "access_manager.js",
+  "scripts": {
+    "start": "node access_manager.js",
+    "dev": "nodemon access_manager.js",
+    "test": "jest"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.3",
+    "ethers": "^5.7.2",
+    "express": "^4.18.2",
+    "socket.io-client": "^4.6.1",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "jest": "^29.5.0",
+    "nodemon": "^2.0.22"
+  }
+}

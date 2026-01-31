@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quantum Service Test Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    h1 {
+      color: #333;
+    }
+    .card {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    button {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 16px;
+      margin: 4px 2px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    input[type="number"] {
+      padding: 8px;
+      margin: 8px 0;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    #results {
+      margin-top: 20px;
+    }
+    .result-item {
+      padding: 10px;
+      margin-bottom: 10px;
+      background-color: #f9f9f9;
+      border-radius: 4px;
+    }
+    .heads {
+      color: #4CAF50;
+      font-weight: bold;
+    }
+    .tails {
+      color: #f44336;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Quantum Service Test Page</h1>
+  
+  <div class="card">
+    <h2>Quantum Coin Flip</h2>
+    <p>Generate quantum coin flips and see the results in real-time.</p>
+    
+    <div>
+      <label for="flips">Number of flips:</label>
+      <input type="number" id="flips" min="1" max="100" value="10">
+      <button id="flip-btn">Flip Coins</button>
+    </div>
+  </div>
+  
+  <div class="card">
+    <h2>Real-time Results</h2>
+    <div id="results"></div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    // Connect to Socket.IO server
+    const socket = io();
+    
+    // DOM elements
+    const flipBtn = document.getElementById('flip-btn');
+    const flipsInput = document.getElementById('flips');
+    const resultsDiv = document.getElementById('results');
+    
+    // Handle flip button click
+    flipBtn.addEventListener('click', async () => {
+      const flips = parseInt(flipsInput.value);
+      if (isNaN(flips) || flips < 1) {
+        alert('Please enter a valid number of flips');
+        return;
+      }
+      
+      try {
+        flipBtn.disabled = true;
+        flipBtn.textContent = 'Flipping...';
+        
+        const response = await fetch('/quantum/coin', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ flips })
+        });
+        
+        const data = await response.json();
+        console.log('Flip response:', data);
+      } catch (error) {
+        console.error('Error flipping coins:', error);
+        alert('Error flipping coins. See console for details.');
+      } finally {
+        flipBtn.disabled = false;
+        flipBtn.textContent = 'Flip Coins';
+      }
+    });
+    
+    // Listen for quantum flip events
+    socket.on('quantum:flip', (data) => {
+      displayResult(data);
+    });
+    
+    // Listen for history events
+    socket.on('quantum:history', (history) => {
+      resultsDiv.innerHTML = '';
+      history.forEach(result => {
+        displayResult(result);
+      });
+    });
+    
+    // Display a result
+    function displayResult(data) {
+      const resultItem = document.createElement('div');
+      resultItem.className = 'result-item';
+      
+      const timestamp = new Date(data.timestamp).toLocaleString();
+      const headsCount = data.results.filter(r => r === 'H').length;
+      const tailsCount = data.results.filter(r => r === 'T').length;
+      
+      resultItem.innerHTML = `
+        <div><strong>ID:</strong> ${data.id}</div>
+        <div><strong>Time:</strong> ${timestamp}</div>
+        <div><strong>Results:</strong> ${data.results.map(r => 
+          r === 'H' ? '<span class="heads">H</span>' : '<span class="tails">T</span>'
+        ).join(' ')}</div>
+        <div><strong>Summary:</strong> <span class="heads">${headsCount} Heads</span> / <span class="tails">${tailsCount} Tails</span></div>
+      `;
+      
+      resultsDiv.insertBefore(resultItem, resultsDiv.firstChild);
+    }
+    
+    // Connection status
+    socket.on('connect', () => {
+      console.log('Connected to server');
+    });
+    
+    socket.on('disconnect', () => {
+      console.log('Disconnected from server');
+    });
+  </script>
+</body>
+</html>

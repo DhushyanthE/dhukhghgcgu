@@ -1,0 +1,353 @@
+version: '3.8'
+
+services:
+  # Infrastructure Services
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+
+  kafka:
+    image: confluentinc/cp-kafka:latest
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+    depends_on:
+      - zookeeper
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+
+  zookeeper:
+    image: confluentinc/cp-zookeeper:latest
+    ports:
+      - "2181:2181"
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    volumes:
+      - zookeeper_data:/var/lib/zookeeper/data
+
+  arangodb:
+    image: arangodb:latest
+    ports:
+      - "8529:8529"
+    environment:
+      ARANGO_ROOT_PASSWORD: kontour123
+    volumes:
+      - arangodb_data:/var/lib/arangodb3
+
+  # Enhanced Workflow Orchestrator
+  enhanced-workflow-orchestrator:
+    build:
+      context: ./services/enhanced-workflow-orchestrator
+      dockerfile: Dockerfile
+    ports:
+      - "8009:8009"
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - KAFKA_BROKERS=kafka:9092
+      - QUANTUM_SERVICE_URL=http://quantum-service:8001
+      - AI_SERVICE_URL=http://ai-service:8002
+      - BLOCKCHAIN_SERVICE_URL=http://blockchain-service:8003
+      - IOT_SERVICE_URL=http://iot-service:8004
+      - GENOMICS_SERVICE_URL=http://genomics-service:8005
+      - NEURAL_NETWORK_SERVICE_URL=http://neural-network-service:8006
+      - BIG_DATA_SERVICE_URL=http://big-data-service:8007
+      - DEEP_LEARNING_SERVICE_URL=http://deep-learning-service:8008
+    depends_on:
+      - redis
+      - kafka
+      - arangodb
+    volumes:
+      - ./services/enhanced-workflow-orchestrator:/app
+    restart: unless-stopped
+
+  # Quantum Service
+  quantum-service:
+    build:
+      context: ./services/quantum-service
+      dockerfile: Dockerfile
+    ports:
+      - "8001:8001"
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - KAFKA_BROKERS=kafka:9092
+    depends_on:
+      - redis
+      - kafka
+    volumes:
+      - ./services/quantum-service:/app
+    restart: unless-stopped
+
+  # AI Service
+  ai-service:
+    build:
+      context: ./services/ai-service
+      dockerfile: Dockerfile
+    ports:
+      - "8002:8002"
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - KAFKA_BROKERS=kafka:9092
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    depends_on:
+      - redis
+      - kafka
+    volumes:
+      - ./services/ai-service:/app
+    restart: unless-stopped
+
+  # Blockchain Service
+  blockchain-service:
+    build:
+      context: ./quantum-blockchain/backend
+      dockerfile: Dockerfile
+    ports:
+      - "8003:8003"
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - KAFKA_BROKERS=kafka:9092
+    depends_on:
+      - redis
+      - kafka
+    volumes:
+      - ./quantum-blockchain/backend:/app
+    restart: unless-stopped
+
+  # IoT Processing Service
+  iot-service:
+    build:
+      context: ./services/iot-processing-service
+      dockerfile: Dockerfile
+    ports:
+      - "8004:8004"
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - KAFKA_BROKERS=kafka:9092
+      - MQTT_BROKER=mqtt://mosquitto:1883
+    depends_on:
+      - redis
+      - kafka
+      - mosquitto
+    volumes:
+      - ./services/iot-processing-service:/app
+    restart: unless-stopped
+
+  # Genomics Service
+  genomics-service:
+    build:
+      context: ./services/genomics-service
+      dockerfile: Dockerfile
+    ports:
+      - "8005:8005"
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - KAFKA_BROKERS=kafka:9092
+      - ARANGODB_URL=http://arangodb:8529
+    depends_on:
+      - redis
+      - kafka
+      - arangodb
+    volumes:
+      - ./services/genomics-service:/app
+    restart: unless-stopped
+
+  # Neural Network Service
+  neural-network-service:
+    build:
+      context: ./services/neural-network-service
+      dockerfile: Dockerfile
+    ports:
+      - "8006:8006"
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - KAFKA_BROKERS=kafka:9092
+      - GPU_ENABLED=false
+    depends_on:
+      - redis
+      - kafka
+    volumes:
+      - ./services/neural-network-service:/app
+    restart: unless-stopped
+
+  # Big Data Service
+  big-data-service:
+    build:
+      context: ./services/big-data-service
+      dockerfile: Dockerfile
+    ports:
+      - "8007:8007"
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - KAFKA_BROKERS=kafka:9092
+      - SPARK_MASTER=spark://spark-master:7077
+    depends_on:
+      - redis
+      - kafka
+      - spark-master
+    volumes:
+      - ./services/big-data-service:/app
+    restart: unless-stopped
+
+  # Deep Learning Service
+  deep-learning-service:
+    build:
+      context: ./services/deep-learning-service
+      dockerfile: Dockerfile
+    ports:
+      - "8008:8008"
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - KAFKA_BROKERS=kafka:9092
+      - TENSORFLOW_SERVING_URL=http://tensorflow-serving:8501
+    depends_on:
+      - redis
+      - kafka
+    volumes:
+      - ./services/deep-learning-service:/app
+    restart: unless-stopped
+
+  # Real-time Service
+  realtime-service:
+    build:
+      context: ./services/realtime-service
+      dockerfile: Dockerfile
+    ports:
+      - "8030:8030"
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - KAFKA_BROKERS=kafka:9092
+    depends_on:
+      - redis
+      - kafka
+    volumes:
+      - ./services/realtime-service:/app
+    restart: unless-stopped
+
+  # Kontour Integration Service
+  kontour-integration:
+    build:
+      context: ./services/kontour-integration
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - KAFKA_BROKERS=kafka:9092
+      - ENHANCED_WORKFLOW_URL=http://enhanced-workflow-orchestrator:8009
+    depends_on:
+      - redis
+      - kafka
+      - enhanced-workflow-orchestrator
+    volumes:
+      - ./services/kontour-integration:/app
+    restart: unless-stopped
+
+  # Frontend Application
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_API_URL=http://localhost:8080
+      - REACT_APP_REALTIME_URL=ws://localhost:8030
+      - REACT_APP_ENHANCED_WORKFLOW_URL=http://localhost:8009
+    depends_on:
+      - kontour-integration
+      - realtime-service
+      - enhanced-workflow-orchestrator
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    restart: unless-stopped
+
+  # Supporting Services
+  mosquitto:
+    image: eclipse-mosquitto:latest
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_logs:/mosquitto/log
+      - ./config/mosquitto.conf:/mosquitto/config/mosquitto.conf
+
+  spark-master:
+    image: bitnami/spark:latest
+    ports:
+      - "7077:7077"
+      - "8080:8080"
+    environment:
+      - SPARK_MODE=master
+    volumes:
+      - spark_data:/opt/bitnami/spark
+
+  spark-worker:
+    image: bitnami/spark:latest
+    environment:
+      - SPARK_MODE=worker
+      - SPARK_MASTER_URL=spark://spark-master:7077
+    depends_on:
+      - spark-master
+    volumes:
+      - spark_data:/opt/bitnami/spark
+
+  tensorflow-serving:
+    image: tensorflow/serving:latest
+    ports:
+      - "8501:8501"
+    environment:
+      - MODEL_NAME=kontour_model
+    volumes:
+      - ./models:/models
+
+  # Monitoring and Observability
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./config/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3001:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=kontour123
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./config/grafana:/etc/grafana/provisioning
+
+  jaeger:
+    image: jaegertracing/all-in-one:latest
+    ports:
+      - "16686:16686"
+      - "14268:14268"
+    environment:
+      - COLLECTOR_ZIPKIN_HTTP_PORT=9411
+
+volumes:
+  redis_data:
+  kafka_data:
+  zookeeper_data:
+  arangodb_data:
+  mosquitto_data:
+  mosquitto_logs:
+  spark_data:
+  prometheus_data:
+  grafana_data:
+
+networks:
+  default:
+    driver: bridge

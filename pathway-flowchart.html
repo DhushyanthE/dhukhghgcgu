@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontour Coin - Platform Architecture Flowchart</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .flowchart {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .flow-level {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        .flow-node {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            min-width: 200px;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .flow-node:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+        
+        .flow-node h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .flow-node p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+        
+        .flow-arrow {
+            font-size: 2rem;
+            color: #667eea;
+            margin: 1rem 0;
+            text-align: center;
+        }
+        
+        .level-title {
+            width: 100%;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        .user-entry {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+        }
+        
+        .platform-core {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .services {
+            background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);
+        }
+        
+        .data-layer {
+            background: linear-gradient(135deg, #9f7aea 0%, #805ad5 100%);
+        }
+        
+        .infrastructure {
+            background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+        }
+        
+        .connection-line {
+            width: 2px;
+            height: 50px;
+            background: linear-gradient(to bottom, #667eea, #764ba2);
+            margin: 0 auto;
+        }
+        
+        .breadcrumb {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .breadcrumb a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .flow-level {
+                flex-direction: column;
+            }
+            
+            .flow-node {
+                min-width: 250px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💎 Kontour Coin Platform Architecture</h1>
+            <p>Visual pathway flowchart showing the complete system architecture</p>
+        </div>
+        
+        <div class="breadcrumb">
+            <a href="index.html">🏠 Home</a> / <a href="sitemap.html">🗺️ Sitemap</a> / 🔄 Architecture Flowchart
+        </div>
+        
+        <div class="flowchart">
+            <!-- User Entry Points -->
+            <div class="flow-level">
+                <div class="level-title">👥 User Entry Points</div>
+            </div>
+            <div class="flow-level">
+                <div class="flow-node user-entry" onclick="window.open('index.html', '_blank')">
+                    <h3>🌐 Landing Page</h3>
+                    <p>Main entry point</p>
+                </div>
+                <div class="flow-node user-entry" onclick="window.open('http://localhost:3001', '_blank')">
+                    <h3>⚡ Web App</h3>
+                    <p>Next.js Application</p>
+                </div>
+                <div class="flow-node user-entry" onclick="window.open('demo-dashboard.html', '_blank')">
+                    <h3>📊 Dashboard</h3>
+                    <p>System Monitoring</p>
+                </div>
+            </div>
+            
+            <div class="connection-line"></div>
+            
+            <!-- Platform Core -->
+            <div class="flow-level">
+                <div class="level-title">🚀 Platform Core</div>
+            </div>
+            <div class="flow-level">
+                <div class="flow-node platform-core" onclick="window.open('http://localhost:3001/wallet', '_blank')">
+                    <h3>💼 Wallet</h3>
+                    <p>Cryptocurrency Management</p>
+                </div>
+                <div class="flow-node platform-core" onclick="window.open('http://localhost:3001/explorer', '_blank')">
+                    <h3>🔍 Explorer</h3>
+                    <p>Blockchain Browser</p>
+                </div>
+                <div class="flow-node platform-core" onclick="window.open('http://localhost:3001/workflow', '_blank')">
+                    <h3>⚡ Workflow</h3>
+                    <p>Process Builder</p>
+                </div>
+            </div>
+            
+            <div class="connection-line"></div>
+            
+            <!-- AI & Quantum Services -->
+            <div class="flow-level">
+                <div class="level-title">🧠 AI & Quantum Services</div>
+            </div>
+            <div class="flow-level">
+                <div class="flow-node services" onclick="window.open('http://localhost:3001/ai-lab', '_blank')">
+                    <h3>🔬 AI Lab</h3>
+                    <p>Neural Networks</p>
+                </div>
+                <div class="flow-node services" onclick="window.open('http://localhost:3001/quantum', '_blank')">
+                    <h3>⚛️ Quantum</h3>
+                    <p>Quantum Computing</p>
+                </div>
+                <div class="flow-node services" onclick="window.open('http://localhost:8070', '_blank')">
+                    <h3>🤖 Agentic AI</h3>
+                    <p>Autonomous Agents</p>
+                </div>
+            </div>
+            
+            <div class="connection-line"></div>
+            
+            <!-- Data Processing Layer -->
+            <div class="flow-level">
+                <div class="level-title">📊 Data Processing Layer</div>
+            </div>
+            <div class="flow-level">
+                <div class="flow-node data-layer" onclick="window.open('http://localhost:8040', '_blank')">
+                    <h3>📈 Big Data</h3>
+                    <p>Large Scale Processing</p>
+                </div>
+                <div class="flow-node data-layer" onclick="window.open('http://localhost:8050', '_blank')">
+                    <h3>🧠 Neural Nets</h3>
+                    <p>Deep Learning</p>
+                </div>
+                <div class="flow-node data-layer" onclick="window.open('http://localhost:8060', '_blank')">
+                    <h3>🌐 IoT</h3>
+                    <p>Device Processing</p>
+                </div>
+            </div>
+            
+            <div class="connection-line"></div>
+            
+            <!-- Infrastructure Layer -->
+            <div class="flow-level">
+                <div class="level-title">🏗️ Infrastructure Layer</div>
+            </div>
+            <div class="flow-level">
+                <div class="flow-node infrastructure" onclick="window.open('http://localhost:8080', '_blank')">
+                    <h3>🌉 API Gateway</h3>
+                    <p>Central Routing</p>
+                </div>
+                <div class="flow-node infrastructure" onclick="window.open('http://localhost:8529', '_blank')">
+                    <h3>🗄️ ArangoDB</h3>
+                    <p>Multi-Model DB</p>
+                </div>
+                <div class="flow-node infrastructure" onclick="window.open('http://localhost:7077', '_blank')">
+                    <h3>⚡ Spark</h3>
+                    <p>Distributed Computing</p>
+                </div>
+            </div>
+            
+            <div class="connection-line"></div>
+            
+            <!-- API Endpoints -->
+            <div class="flow-level">
+                <div class="level-title">🔌 API Endpoints</div>
+            </div>
+            <div class="flow-level">
+                <div class="flow-node infrastructure" onclick="window.open('/api/health', '_blank')">
+                    <h3>⚡ Health</h3>
+                    <p>System Status</p>
+                </div>
+                <div class="flow-node infrastructure" onclick="window.open('/api/dashboard/enhanced', '_blank')">
+                    <h3>📈 Metrics</h3>
+                    <p>Real-time Data</p>
+                </div>
+                <div class="flow-node infrastructure" onclick="window.open('http://localhost:4000/graphql', '_blank')">
+                    <h3>🚢 GraphQL</h3>
+                    <p>Project Mariner</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            const nodes = document.querySelectorAll('.flow-node');
+            
+            nodes.forEach((node, index) => {
+                // Stagger animation
+                setTimeout(() => {
+                    node.style.opacity = '1';
+                    node.style.transform = 'translateY(0)';
+                }, index * 100);
+                
+                // Initial state
+                node.style.opacity = '0';
+                node.style.transform = 'translateY(20px)';
+                node.style.transition = 'all 0.6s ease';
+            });
+            
+            // Add click tracking
+            nodes.forEach(node => {
+                node.addEventListener('click', function() {
+                    console.log('Navigating to:', this.textContent.trim());
+                });
+            });
+        });
+    </script>
+</body>
+</html>

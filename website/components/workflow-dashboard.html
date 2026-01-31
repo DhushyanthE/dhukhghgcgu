@@ -1,0 +1,373 @@
+<!-- Complete Workflow Dashboard -->
+<section id="workflow-dashboard" class="workflow-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>🔄 Workflow Dashboard</h2>
+            <p>Manage and monitor your automated workflows</p>
+        </div>
+        
+        <!-- Workflow Stats -->
+        <div class="workflow-stats">
+            <div class="stat-card">
+                <div class="stat-icon">🚀</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="active-workflows">5</div>
+                    <div class="stat-label">Active Workflows</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="completed-today">23</div>
+                    <div class="stat-label">Completed Today</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⚡</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="avg-execution">2.3s</div>
+                    <div class="stat-label">Avg Execution</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📈</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="success-rate">98.5%</div>
+                    <div class="stat-label">Success Rate</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Workflow Templates -->
+        <div class="workflow-templates">
+            <div class="templates-header">
+                <h3>📋 Workflow Templates</h3>
+                <button class="btn btn-primary" onclick="createCustomWorkflow()">
+                    <i class="fas fa-plus"></i>
+                    Create Custom
+                </button>
+            </div>
+            
+            <div class="templates-grid">
+                <!-- Automated Trading Template -->
+                <div class="template-card" data-template="auto-trading">
+                    <div class="template-header">
+                        <div class="template-icon">📈</div>
+                        <h4>Automated Trading</h4>
+                    </div>
+                    <div class="template-description">
+                        AI-powered automated trading with risk management and portfolio optimization
+                    </div>
+                    <div class="template-steps">
+                        <div class="step-indicator">
+                            <span class="step">1</span>
+                            <span class="step-name">Market Analysis</span>
+                        </div>
+                        <div class="step-indicator">
+                            <span class="step">2</span>
+                            <span class="step-name">Risk Assessment</span>
+                        </div>
+                        <div class="step-indicator">
+                            <span class="step">3</span>
+                            <span class="step-name">Execute Trade</span>
+                        </div>
+                        <div class="step-indicator">
+                            <span class="step">4</span>
+                            <span class="step-name">Update Portfolio</span>
+                        </div>
+                    </div>
+                    <div class="template-actions">
+                        <button class="btn btn-secondary" onclick="previewTemplate('auto-trading')">
+                            Preview
+                        </button>
+                        <button class="btn btn-primary" onclick="executeTemplate('auto-trading')">
+                            Execute
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Portfolio Rebalancing Template -->
+                <div class="template-card" data-template="portfolio-rebalance">
+                    <div class="template-header">
+                        <div class="template-icon">⚖️</div>
+                        <h4>Portfolio Rebalancing</h4>
+                    </div>
+                    <div class="template-description">
+                        Automatic portfolio rebalancing based on target allocations and market conditions
+                    </div>
+                    <div class="template-steps">
+                        <div class="step-indicator">
+                            <span class="step">1</span>
+                            <span class="step-name">Analyze Portfolio</span>
+                        </div>
+                        <div class="step-indicator">
+                            <span class="step">2</span>
+                            <span class="step-name">Calculate Rebalancing</span>
+                        </div>
+                        <div class="step-indicator">
+                            <span class="step">3</span>
+                            <span class="step-name">Execute Trades</span>
+                        </div>
+                        <div class="step-indicator">
+                            <span class="step">4</span>
+                            <span class="step-name">Verify Results</span>
+                        </div>
+                    </div>
+                    <div class="template-actions">
+                        <button class="btn btn-secondary" onclick="previewTemplate('portfolio-rebalance')">
+                            Preview
+                        </button>
+                        <button class="btn btn-primary" onclick="executeTemplate('portfolio-rebalance')">
+                            Execute
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- DeFi Yield Farming Template -->
+                <div class="template-card" data-template="yield-farming">
+                    <div class="template-header">
+                        <div class="template-icon">🌾</div>
+                        <h4>DeFi Yield Farming</h4>
+                    </div>
+                    <div class="template-description">
+                        Automated yield farming optimization across multiple DeFi protocols
+                    </div>
+                    <div class="template-steps">
+                        <div class="step-indicator">
+                            <span class="step">1</span>
+                            <span class="step-name">Scan Opportunities</span>
+                        </div>
+                        <div class="step-indicator">
+                            <span class="step">2</span>
+                            <span class="step-name">Risk Analysis</span>
+                        </div>
+                        <div class="step-indicator">
+                            <span class="step">3</span>
+                            <span class="step-name">Optimize Allocation</span>
+                        </div>
+                        <div class="step-indicator">
+                            <span class="step">4</span>
+                            <span class="step-name">Execute Farming</span>
+                        </div>
+                    </div>
+                    <div class="template-actions">
+                        <button class="btn btn-secondary" onclick="previewTemplate('yield-farming')">
+                            Preview
+                        </button>
+                        <button class="btn btn-primary" onclick="executeTemplate('yield-farming')">
+                            Execute
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- AI Agent Coordination Template -->
+                <div class="template-card" data-template="agent-coordination">
+                    <div class="template-header">
+                        <div class="template-icon">🤖</div>
+                        <h4>AI Agent Coordination</h4>
+                    </div>
+                    <div class="template-description">
+                        Coordinate multiple AI agents for complex decision-making and execution
+                    </div>
+                    <div class="template-steps">
+                        <div class="step-indicator">
+                            <span class="step">1</span>
+                            <span class="step-name">Agent Assignment</span>
+                        </div>
+                        <div class="step-indicator">
+                            <span class="step">2</span>
+                            <span class="step-name">Task Distribution</span>
+                        </div>
+                        <div class="step-indicator">
+                            <span class="step">3</span>
+                            <span class="step-name">Coordination</span>
+                        </div>
+                        <div class="step-indicator">
+                            <span class="step">4</span>
+                            <span class="step-name">Result Aggregation</span>
+                        </div>
+                    </div>
+                    <div class="template-actions">
+                        <button class="btn btn-secondary" onclick="previewTemplate('agent-coordination')">
+                            Preview
+                        </button>
+                        <button class="btn btn-primary" onclick="executeTemplate('agent-coordination')">
+                            Execute
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Active Workflows -->
+        <div class="active-workflows">
+            <div class="workflows-header">
+                <h3>🔄 Active Workflows</h3>
+                <div class="workflow-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="running">Running</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                    <button class="filter-btn" data-filter="failed">Failed</button>
+                </div>
+            </div>
+            
+            <div class="workflows-list" id="workflows-list">
+                <!-- Workflows will be populated by JavaScript -->
+            </div>
+        </div>
+        
+        <!-- Workflow Execution Monitor -->
+        <div class="execution-monitor">
+            <div class="monitor-header">
+                <h3>📊 Execution Monitor</h3>
+                <span class="live-indicator">LIVE</span>
+            </div>
+            
+            <div class="monitor-content">
+                <div class="execution-timeline" id="execution-timeline">
+                    <!-- Timeline will be populated by real-time data -->
+                </div>
+                
+                <div class="performance-metrics">
+                    <div class="metric-card">
+                        <h4>Throughput</h4>
+                        <div class="metric-value" id="throughput">15.2</div>
+                        <div class="metric-unit">workflows/min</div>
+                    </div>
+                    <div class="metric-card">
+                        <h4>Avg Duration</h4>
+                        <div class="metric-value" id="avg-duration">2.3</div>
+                        <div class="metric-unit">seconds</div>
+                    </div>
+                    <div class="metric-card">
+                        <h4>Error Rate</h4>
+                        <div class="metric-value" id="error-rate">1.5</div>
+                        <div class="metric-unit">%</div>
+                    </div>
+                    <div class="metric-card">
+                        <h4>Queue Size</h4>
+                        <div class="metric-value" id="queue-size">3</div>
+                        <div class="metric-unit">pending</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Workflow Execution Modal -->
+<div id="workflow-execution-modal" class="modal">
+    <div class="modal-content workflow-modal">
+        <div class="modal-header">
+            <h3>🚀 Execute Workflow</h3>
+            <button class="close-btn" onclick="closeWorkflowModal()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="workflow-config">
+                <div class="config-section">
+                    <h4 id="workflow-name">Automated Trading Workflow</h4>
+                    <p id="workflow-description">AI-powered automated trading with risk management</p>
+                </div>
+                
+                <div class="config-section">
+                    <h5>Parameters</h5>
+                    <div class="parameter-inputs" id="parameter-inputs">
+                        <!-- Parameters will be populated based on template -->
+                    </div>
+                </div>
+                
+                <div class="config-section">
+                    <h5>Execution Options</h5>
+                    <div class="execution-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="auto-retry" checked>
+                            <span>Auto-retry on failure</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="send-notifications" checked>
+                            <span>Send notifications</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="save-results">
+                            <span>Save detailed results</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="config-section">
+                    <h5>Schedule</h5>
+                    <div class="schedule-options">
+                        <label class="radio-label">
+                            <input type="radio" name="schedule" value="immediate" checked>
+                            <span>Execute immediately</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="schedule" value="scheduled">
+                            <span>Schedule for later</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="schedule" value="recurring">
+                            <span>Recurring execution</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeWorkflowModal()">
+                Cancel
+            </button>
+            <button class="btn btn-primary" onclick="confirmWorkflowExecution()">
+                <i class="fas fa-play"></i>
+                Execute Workflow
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Workflow Progress Modal -->
+<div id="workflow-progress-modal" class="modal">
+    <div class="modal-content progress-modal">
+        <div class="modal-header">
+            <h3>⚡ Workflow Execution</h3>
+            <button class="close-btn" onclick="closeProgressModal()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="progress-container">
+                <div class="progress-header">
+                    <h4 id="executing-workflow-name">Automated Trading Workflow</h4>
+                    <div class="progress-status" id="progress-status">Running...</div>
+                </div>
+                
+                <div class="progress-bar-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-text" id="progress-text">0%</div>
+                </div>
+                
+                <div class="steps-progress" id="steps-progress">
+                    <!-- Steps will be populated during execution -->
+                </div>
+                
+                <div class="execution-log" id="execution-log">
+                    <!-- Log entries will be added in real-time -->
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="pauseWorkflow()" id="pause-btn">
+                <i class="fas fa-pause"></i>
+                Pause
+            </button>
+            <button class="btn btn-danger" onclick="stopWorkflow()" id="stop-btn">
+                <i class="fas fa-stop"></i>
+                Stop
+            </button>
+        </div>
+    </div>
+</div>

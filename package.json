@@ -1,0 +1,215 @@
+{
+  "name": "kontour-coin-ecosystem",
+  "version": "1.0.0",
+  "description": "Revolutionary cryptocurrency platform powered by AI agents, quantum computing, and Silicon Valley innovation",
+  "private": false,
+  "main": "backend/kontour-server.js",
+  "homepage": "https://kontourcoin.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kontour-coin/kontour-coin.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kontour-coin/kontour-coin/issues"
+  },
+  "author": {
+    "name": "Kontour Coin Team",
+    "email": "team@kontourcoin.com",
+    "url": "https://kontourcoin.com"
+  },
+  "license": "MIT",
+  "keywords": [
+    "kontour-coin",
+    "cryptocurrency",
+    "blockchain",
+    "ai",
+    "quantum-computing",
+    "web3",
+    "defi",
+    "trading",
+    "silicon-valley"
+  ],
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "scripts": {
+    "start": "start-kontour-ecosystem.bat",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\" \"npm run dev:services\"",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm start",
+    "dev:services": "concurrently \"npm run dev:quantum\" \"npm run dev:ai\" \"npm run dev:web3\"",
+    "dev:quantum": "cd services/quantum-computing && python quantum_service.py",
+    "dev:ai": "cd services/ai-agent && python ai_agent_service.py",
+    "dev:web3": "cd services/web3-ai-workflow && python web3_ai_blockchain_service.py",
+    "build": "npm run build:frontend && npm run build:backend",
+    "build:frontend": "cd frontend && npm run build",
+    "build:backend": "cd backend && npm run build",
+    "test": "npm run test:backend && npm run test:frontend",
+    "test:backend": "cd backend && npm test",
+    "test:frontend": "cd frontend && npm test",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "test:all": "npm run test && npm run test:blockchain && npm run test:services",
+    "test:blockchain": "cd blockchain && npm run test",
+    "test:services": "python -m pytest services/*/tests/",
+    "lint": "npm run lint:backend && npm run lint:frontend",
+    "lint:backend": "cd backend && npm run lint",
+    "lint:frontend": "cd frontend && npm run lint",
+    "typecheck": "tsc --noEmit",
+    "blockchain:build": "cd blockchain && npm run build",
+    "blockchain:test": "cd blockchain && npm run test",
+    "blockchain:start": "cd blockchain && npm run start",
+    "blockchain:deploy": "cd blockchain && npx hardhat run scripts/deploy_ai_contracts.js --network localhost",
+    "blockchain:node": "cd blockchain && npx hardhat node",
+    "setup": "node scripts/setup.js",
+    "install:all": "npm run install:backend && npm run install:frontend && npm run install:services",
+    "install:backend": "cd backend && npm install",
+    "install:frontend": "cd frontend && npm install",
+    "install:services": "pip install -r requirements.txt",
+    "deploy": "npm run build && vercel --prod",
+    "deploy:preview": "npm run build && vercel",
+    "deploy:backend": "deploy-backend.bat",
+    "deploy:frontend": "cd frontend && npm run deploy",
+    "vercel:build": "npm run build:frontend",
+    "vercel:dev": "vercel dev",
+    "vercel:env": "vercel env pull .env.local",
+    "vercel:logs": "vercel logs",
+    "vercel:domains": "vercel domains",
+    "vercel:alias": "vercel alias",
+    "services:start": "concurrently \"npm run service:quantum\" \"npm run service:ai\" \"npm run service:web3\"",
+    "service:quantum": "cd services/quantum-computing && python quantum_service.py",
+    "service:ai": "cd services/ai-agent && python ai_agent_service.py",
+    "service:web3": "cd services/web3-ai-workflow && python web3_ai_blockchain_service.py",
+    "website:open": "start official-website/index.html",
+    "trading:open": "start official-website/trading-platform.html",
+    "dashboard:open": "start ai-agent-dashboard.html",
+    "workflow:open": "start web3-ai-workflow-dashboard.html",
+    "health:check": "curl http://localhost:3002/api/health",
+    "clean": "rimraf node_modules dist build logs temp",
+    "reset": "npm run clean && npm install"
+  },
+  "dependencies": {
+    "@project-serum/anchor": "^0.26.0",
+    "@solana/web3.js": "^1.87.6",
+    "@solana/wallet-adapter-base": "^0.9.23",
+    "@solana/wallet-adapter-react": "^0.15.35",
+    "@solana/wallet-adapter-react-ui": "^0.9.34",
+    "@solana/wallet-adapter-wallets": "^0.19.23",
+    "next": "14.0.3",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "bs58": "^5.0.0",
+    "ethers": "^5.7.2",
+    "mongodb": "^5.7.0",
+    "mongoose": "^7.4.1",
+    "i18next": "^23.2.11",
+    "react-i18next": "^13.0.2",
+    "i18next-browser-languagedetector": "^7.1.0",
+    "i18next-http-backend": "^2.2.1",
+    "axios": "^1.4.0",
+    "web3": "^4.0.3",
+    "crypto-js": "^4.1.1",
+    "jsonwebtoken": "^9.0.1",
+    "bcryptjs": "^2.4.3",
+    "recharts": "^2.8.0",
+    "@radix-ui/react-tabs": "^1.0.4",
+    "class-variance-authority": "^0.7.0",
+    "clsx": "^2.0.0",
+    "lucide-react": "^0.294.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/react": "^18.2.39",
+    "@types/react-dom": "^18.2.17",
+    "@types/express": "^4.17.17",
+    "@types/cors": "^2.8.13",
+    "@types/crypto-js": "^4.1.1",
+    "@types/jsonwebtoken": "^9.0.2",
+    "@types/bcryptjs": "^2.4.2",
+    "@types/jest": "^29.5.3",
+    "typescript": "^5.3.2",
+    "autoprefixer": "^10.4.16",
+    "postcss": "^8.4.31",
+    "tailwindcss": "^3.3.5",
+    "eslint": "^8.54.0",
+    "eslint-config-next": "14.0.3",
+    "eslint-config-airbnb-base": "^15.0.0",
+    "eslint-plugin-import": "^2.29.0",
+    "nodemon": "^3.0.1",
+    "jest": "^29.6.1",
+    "jest-environment-jsdom": "^29.6.1",
+    "ts-jest": "^29.1.1",
+    "supertest": "^6.3.3",
+    "@testing-library/react": "^14.0.0",
+    "@testing-library/jest-dom": "^5.16.5",
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "rimraf": "^5.0.5",
+    "husky": "^8.0.3",
+    "lint-staged": "^15.2.0",
+    "prettier": "^3.1.0",
+    "cypress": "^13.6.1",
+    "playwright": "^1.40.1",
+    "lighthouse": "^11.4.0",
+    "webpack-bundle-analyzer": "^4.10.1",
+    "source-map-explorer": "^2.5.3",
+    "vercel": "^32.7.2"
+  },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "collectCoverageFrom": [
+      "**/*.{js,jsx,ts,tsx}",
+      "!**/node_modules/**",
+      "!**/coverage/**",
+      "!**/build/**",
+      "!**/dist/**"
+    ],
+    "testMatch": [
+      "**/__tests__/**/*.(js|jsx|ts|tsx)",
+      "**/*.(test|spec).(js|jsx|ts|tsx)"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "branches": 80,
+        "functions": 80,
+        "lines": 80,
+        "statements": 80
+      }
+    }
+  },
+  "husky": {
+    "hooks": {
+      "pre-commit": "lint-staged",
+      "pre-push": "npm test"
+    }
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,yml,yaml}": [
+      "prettier --write"
+    ]
+  }
+}

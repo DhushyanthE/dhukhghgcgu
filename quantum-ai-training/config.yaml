@@ -1,0 +1,7 @@
+kontour_bot:
+  api_url: "https://kontourbot.example.com/api"
+  api_key: "<YOUR_KONTOURBOT_API_KEY>"
+
+orchestrator:
+  host: "0.0.0.0"
+  port: 8000

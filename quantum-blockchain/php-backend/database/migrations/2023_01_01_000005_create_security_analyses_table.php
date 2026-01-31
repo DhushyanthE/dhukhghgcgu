@@ -1,0 +1,1 @@
+Aphp artisan migrate

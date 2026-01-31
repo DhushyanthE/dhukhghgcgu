@@ -1,0 +1,47 @@
+{
+  "name": "Quantum-Secured Crypto Workflow",
+  "nodes": [
+    {
+      "name": "Ethereum Event Listener",
+      "type": "n8n-nodes-base.ethereumTrigger",
+      "parameters": {
+        "network": "mainnet",
+        "contractAddress": "{{$env.KONTOUR_CONTRACT}}",
+        "abi": "ERC20",
+        "eventName": "Transfer",
+        "quantumEncryption": true
+      }
+    },
+    {
+      "name": "Quantum Security Layer",
+      "type": "n8n-nodes-base.function",
+      "parameters": {
+        "functionCode": "const qs = require('@kontourcoin/quantum-secure');\nawait qs.encryptPayload($input);"
+      }
+    },
+    {
+      "name": "AI Decision Engine",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "url": "http://agi-workflow:8020/analyze",
+        "options": {
+          "headers": {
+            "X-Quantum-Signature": "{{$env.QUANTUM_SIG}}"
+          }
+        }
+      }
+    },
+    {
+      "name": "Blockchain Transaction",
+      "type": "n8n-nodes-base.ethereum",
+      "parameters": {
+        "operation": "signAndSendTransaction",
+        "inputs": {
+          "to": "{{$json.to}}",
+          "value": "{{$json.value}}",
+          "qSignature": "{{$node['Quantum Security Layer'].json.signature}}"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gemGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8B5CF6;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#A855F7;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#C084FC;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="gemHighlight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#DDD6FE;stop-opacity:0.8" />
+      <stop offset="100%" style="stop-color:#C084FC;stop-opacity:0.3" />
+    </linearGradient>
+    <filter id="gemShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#8B5CF6" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  
+  <!-- Main gem shape -->
+  <polygon points="16,4 26,12 26,20 16,28 6,20 6,12" 
+           fill="url(#gemGradient)" 
+           stroke="rgba(139,92,246,0.4)" 
+           stroke-width="0.5"
+           filter="url(#gemShadow)"/>
+  
+  <!-- Top facet -->
+  <polygon points="16,4 22,10 16,12 10,10" 
+           fill="url(#gemHighlight)" 
+           opacity="0.9"/>
+  
+  <!-- Left facet -->
+  <polygon points="6,12 10,10 16,12 12,16 6,20" 
+           fill="rgba(139,92,246,0.8)"/>
+  
+  <!-- Right facet -->
+  <polygon points="26,12 26,20 20,16 16,12 22,10" 
+           fill="rgba(168,85,247,0.9)"/>
+  
+  <!-- Bottom facet -->
+  <polygon points="6,20 12,16 16,28 6,20" 
+           fill="rgba(124,58,237,0.9)"/>
+  
+  <!-- Bottom right facet -->
+  <polygon points="26,20 20,16 16,28 26,20" 
+           fill="rgba(109,40,217,0.9)"/>
+  
+  <!-- Center highlight -->
+  <polygon points="16,12 20,16 16,20 12,16" 
+           fill="url(#gemHighlight)" 
+           opacity="0.6"/>
+  
+  <!-- Sparkle effects -->
+  <circle cx="13" cy="9" r="0.8" fill="white" opacity="0.9"/>
+  <circle cx="19" cy="14" r="0.6" fill="white" opacity="0.7"/>
+  <circle cx="14" cy="18" r="0.5" fill="white" opacity="0.8"/>
+</svg>

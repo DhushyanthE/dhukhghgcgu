@@ -1,0 +1,62 @@
+{
+  "name": "kontourcoin-chat-dapp",
+  "version": "1.0.0",
+  "description": "ChatGPT-powered dApp using KontourCoin (KTC) with Quantum enhancements",
+  "main": "index.js",
+  "scripts": {
+    "compile": "hardhat compile",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost",
+    "deploy:goerli": "hardhat run scripts/deploy.js --network goerli",
+    "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia",
+    "deploy:mainnet": "hardhat run scripts/deploy.js --network mainnet",
+    "verify:goerli": "hardhat verify --network goerli",
+    "verify:sepolia": "hardhat verify --network sepolia",
+    "verify:mainnet": "hardhat verify --network mainnet",
+    "node": "hardhat node",
+    "test": "hardhat test",
+    "worker": "cd worker && node index.js",
+    "monitor": "cd worker && node monitor.js",
+    "quantum": "cd quantum && python quantum_api.py",
+    "quantum:test": "cd quantum && python test_quantum_features.py --all",
+    "frontend": "cd frontend && npm start",
+    "frontend:build": "cd frontend && npm run build",
+    "check": "node scripts/check-deployment.js",
+    "distribute": "node scripts/distribute-tokens.js",
+    "deploy:faucet": "hardhat run scripts/deploy-faucet.js",
+    "start:all": "concurrently \"npm run quantum\" \"npm run worker\" \"npm run frontend\"",
+    "postinstall": "cd worker && npm install && cd ../frontend && npm install"
+  },
+  "keywords": [
+    "blockchain",
+    "ethereum",
+    "kontourcoin",
+    "chatgpt",
+    "quantum",
+    "qiskit",
+    "web3"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@nomiclabs/hardhat-ethers": "^2.2.3",
+    "@nomiclabs/hardhat-etherscan": "^3.1.7",
+    "@nomiclabs/hardhat-waffle": "^2.0.5",
+    "chai": "^4.3.7",
+    "concurrently": "^8.0.1",
+    "dotenv": "^16.0.3",
+    "ethereum-waffle": "^4.0.10",
+    "ethers": "^5.7.2",
+    "hardhat": "^2.14.0",
+    "hardhat-gas-reporter": "^1.0.9",
+    "solidity-coverage": "^0.8.2"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^4.8.3",
+    "axios": "^1.3.6",
+    "openai": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  }
+}

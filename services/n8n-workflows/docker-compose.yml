@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  n8n-workflow:
+    image: n8nio/n8n:1.12.0
+    ports:
+      - "5678:5678"
+    volumes:
+      - ./workflows:/home/node/.n8n/workflows
+      - ./.env:/home/node/.env
+    environment:
+      - N8N_BASIC_AUTH_ACTIVE=true
+      - N8N_QUANTUM_ENCRYPTION_KEY=${QUANTUM_SIG}
+      - N8N_BLOCKCHAIN_RPC=${BLOCKCHAIN_RPC}
+    depends_on:
+      - agi-workflow
+      - quantum-security
+    networks:
+      - kontour-internal
+
+networks:
+  kontour-internal:
+    driver: bridge
+    external: true

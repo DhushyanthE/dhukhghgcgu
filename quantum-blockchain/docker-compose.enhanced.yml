@@ -1,0 +1,178 @@
+version: '3.8'
+
+services:
+  # Event Bus
+  event-bus:
+    build:
+      context: ./services/event-bus
+    ports:
+      - "3010:3000"
+    environment:
+      - PORT=3000
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    depends_on:
+      - redis
+    networks:
+      - genomics-network
+    restart: unless-stopped
+
+  # Ingestion Service
+  ingestion-service:
+    build:
+      context: ./services/ingestion-service
+    ports:
+      - "3011:3001"
+    environment:
+      - PORT=3001
+      - RPC_URL=${RPC_URL}
+      - PRIVATE_KEY=${PRIVATE_KEY}
+      - IPFS_HOST=ipfs
+      - IPFS_PORT=5001
+      - IPFS_PROTOCOL=http
+      - EVENT_BUS_URL=http://event-bus:3000/api/events
+    depends_on:
+      - event-bus
+      - ipfs
+    networks:
+      - genomics-network
+    restart: unless-stopped
+
+  # AGI Orchestrator
+  agi-orchestrator:
+    build:
+      context: ./services/agi-orchestrator
+    ports:
+      - "8010:8000"
+    environment:
+      - RPC_URL=${RPC_URL}
+      - PRIVATE_KEY=${PRIVATE_KEY}
+      - REGISTRY_ADDR=${REGISTRY_ADDR}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_MODEL=gpt-4o-mini
+      - IPFS_API=http://ipfs:5001
+      - ABI_PATH=/app/EnhancedGenomicDataRegistry.abi.json
+      - EVENT_BUS_URL=http://event-bus:3000
+    volumes:
+      - ../blockchain/contracts/EnhancedGenomicDataRegistry.abi.json:/app/EnhancedGenomicDataRegistry.abi.json
+    depends_on:
+      - event-bus
+      - ipfs
+      - quantum-utilities
+    networks:
+      - genomics-network
+    restart: unless-stopped
+
+  # Access Manager
+  access-manager:
+    build:
+      context: ./services/access-manager
+    ports:
+      - "3012:3002"
+    environment:
+      - PORT=3002
+      - RPC_URL=${RPC_URL}
+      - PRIVATE_KEY=${PRIVATE_KEY}
+      - REGISTRY_ADDR=${REGISTRY_ADDR}
+      - ABI_PATH=/app/EnhancedGenomicDataRegistry.abi.json
+      - EVENT_BUS_URL=http://event-bus:3000
+    volumes:
+      - ../blockchain/contracts/EnhancedGenomicDataRegistry.abi.json:/app/EnhancedGenomicDataRegistry.abi.json
+    depends_on:
+      - event-bus
+    networks:
+      - genomics-network
+    restart: unless-stopped
+
+  # Indexing & Cache Service
+  indexing-cache:
+    build:
+      context: ./services/indexing-cache
+    ports:
+      - "3013:3003"
+    environment:
+      - PORT=3003
+      - RPC_URL=${RPC_URL}
+      - REGISTRY_ADDR=${REGISTRY_ADDR}
+      - ABI_PATH=/app/EnhancedGenomicDataRegistry.abi.json
+      - EVENT_BUS_URL=http://event-bus:3000
+      - POSTGRES_USER=postgres
+      - POSTGRES_HOST=postgres
+      - POSTGRES_DB=genomics
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_PORT=5432
+      - IPFS_HOST=ipfs
+      - IPFS_PORT=5001
+      - IPFS_PROTOCOL=http
+    volumes:
+      - ../blockchain/contracts/EnhancedGenomicDataRegistry.abi.json:/app/EnhancedGenomicDataRegistry.abi.json
+    depends_on:
+      - event-bus
+      - postgres
+      - ipfs
+    networks:
+      - genomics-network
+    restart: unless-stopped
+
+  # Quantum Utilities (as a service)
+  quantum-utilities:
+    build:
+      context: ./services/quantum-utilities
+    ports:
+      - "3014:3004"
+    environment:
+      - PORT=3004
+      - QUANTUM_API_URL=${QUANTUM_API_URL}
+      - QUANTUM_API_KEY=${QUANTUM_API_KEY}
+      - IBMQ_TOKEN=${IBMQ_TOKEN}
+    networks:
+      - genomics-network
+    restart: unless-stopped
+
+  # PostgreSQL Database
+  postgres:
+    image: postgres:14
+    ports:
+      - "5433:5432"
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=genomics
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - genomics-network
+    restart: unless-stopped
+
+  # Redis for Event Bus
+  redis:
+    image: redis:7
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - genomics-network
+    restart: unless-stopped
+
+  # IPFS Node
+  ipfs:
+    image: ipfs/kubo:latest
+    ports:
+      - "4002:4001"
+      - "5002:5001"
+      - "8081:8080"
+    volumes:
+      - ipfs-data:/data/ipfs
+    networks:
+      - genomics-network
+    restart: unless-stopped
+
+networks:
+  genomics-network:
+    driver: bridge
+
+volumes:
+  postgres-data:
+  redis-data:
+  ipfs-data:

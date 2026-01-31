@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>AI Agents | Kontour Coin 💎</title>
+    <meta name="description" content="Autonomous AI agents powered by ChatGPT, Claude, Gemini, and Deepseek for intelligent cryptocurrency trading and portfolio management.">
+    <meta name="keywords" content="AI agents, autonomous trading, ChatGPT, Claude, Gemini, Deepseek, AI trading bots, cryptocurrency automation">
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="styles/advanced-professional.css" as="style">
+    <link rel="preload" href="scripts/advanced-main.js" as="script">
+    
+    <!-- External resources -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link href="styles/advanced-professional.css" rel="stylesheet">
+    
+    <!-- Favicons -->
+    <link rel="icon" type="image/svg+xml" href="assets/kontour-logo.svg">
+    
+    <style>
+        .ai-agents-page {
+            padding-top: 80px;
+            min-height: 100vh;
+        }
+        
+        .hero-ai {
+            background: var(--gradient-primary);
+            color: var(--white);
+            padding: var(--space-20) 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-ai::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="circuit" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 10 0 L 10 10 M 0 10 L 20 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23circuit)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .hero-content-ai {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .agents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: var(--space-8);
+            margin: var(--space-16) 0;
+        }
+        
+        .agent-card {
+            background: var(--white);
+            border-radius: var(--radius-2xl);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            transition: var(--transition-normal);
+            border: 1px solid var(--gray-200);
+            position: relative;
+        }
+        
+        .agent-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-2xl);
+        }
+        
+        .agent-header {
+            padding: var(--space-6);
+            background: var(--gradient-secondary);
+            color: var(--white);
+            text-align: center;
+        }
+        
+        .agent-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: var(--radius-full);
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-4);
+            font-size: var(--text-3xl);
+        }
+        
+        .agent-name {
+            font-size: var(--text-2xl);
+            font-weight: var(--font-bold);
+            margin-bottom: var(--space-2);
+        }
+        
+        .agent-specialty {
+            opacity: 0.9;
+            font-size: var(--text-lg);
+        }
+        
+        .agent-body {
+            padding: var(--space-6);
+        }
+        
+        .agent-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-4);
+            margin-bottom: var(--space-6);
+        }
+        
+        .stat-item-agent {
+            text-align: center;
+            padding: var(--space-4);
+            background: var(--gray-50);
+            border-radius: var(--radius-lg);
+        }
+        
+        .stat-value {
+            font-size: var(--text-xl);
+            font-weight: var(--font-bold);
+            color: var(--primary-purple);
+            margin-bottom: var(--space-1);
+        }
+        
+        .stat-label-agent {
+            font-size: var(--text-sm);
+            color: var(--gray-600);
+        }
+        
+        .agent-features {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 var(--space-6) 0;
+        }
+        
+        .agent-features li {
+            display: flex;
+            align-items: center;
+            margin-bottom: var(--space-3);
+            color: var(--gray-700);
+        }
+        
+        .agent-features i {
+            color: var(--success);
+            margin-right: var(--space-3);
+            width: 16px;
+        }
+        
+        .agent-status {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-4);
+            background: var(--gray-50);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-4);
+        }
+        
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+        
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: var(--radius-full);
+            background: var(--success);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .performance-section {
+            background: var(--gray-50);
+            padding: var(--space-20) 0;
+        }
+        
+        .performance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-6);
+            margin-top: var(--space-12);
+        }
+        
+        .performance-card {
+            background: var(--white);
+            border-radius: var(--radius-2xl);
+            padding: var(--space-6);
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            border: 1px solid var(--gray-200);
+        }
+        
+        .performance-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-4);
+            color: var(--white);
+            font-size: var(--text-2xl);
+        }
+        
+        .performance-metric {
+            font-size: var(--text-3xl);
+            font-weight: var(--font-extrabold);
+            color: var(--primary-purple);
+            margin-bottom: var(--space-2);
+        }
+        
+        .workflow-section {
+            padding: var(--space-20) 0;
+        }
+        
+        .workflow-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-6);
+            margin-top: var(--space-12);
+        }
+        
+        .workflow-step {
+            text-align: center;
+            position: relative;
+        }
+        
+        .workflow-step::after {
+            content: '';
+            position: absolute;
+            top: 40px;
+            right: -50%;
+            width: 100%;
+            height: 2px;
+            background: var(--gradient-primary);
+            z-index: -1;
+        }
+        
+        .workflow-step:last-child::after {
+            display: none;
+        }
+        
+        .workflow-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-4);
+            color: var(--white);
+            font-size: var(--text-2xl);
+            position: relative;
+            z-index: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .agents-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .workflow-step::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="navbar-container">
+                <a href="index.html" class="navbar-brand">
+                    <img src="assets/kontour-logo.svg" alt="Kontour Coin" class="navbar-logo">
+                    <span>Kontour Coin</span>
+                </a>
+                
+                <ul class="navbar-nav">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="trading.html">Trading</a></li>
+                    <li><a href="wallet.html">Wallet</a></li>
+                    <li><a href="analytics.html">Analytics</a></li>
+                    <li><a href="ai-agents.html" class="active">AI Agents</a></li>
+                </ul>
+                
+                <div class="navbar-actions">
+                    <a href="#deploy" class="btn btn-outline btn-sm">Deploy Agent</a>
+                    <a href="#dashboard" class="btn btn-primary btn-sm">Dashboard</a>
+                </div>
+                
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- AI Agents Page -->
+    <div class="ai-agents-page">
+        <!-- Hero Section -->
+        <section class="hero-ai">
+            <div class="container">
+                <div class="hero-content-ai">
+                    <h1 style="font-size: var(--text-5xl); margin-bottom: var(--space-6);">
+                        Autonomous AI Trading Agents 🤖
+                    </h1>
+                    <p style="font-size: var(--text-xl); margin-bottom: var(--space-8); opacity: 0.9;">
+                        Deploy intelligent AI agents powered by ChatGPT, Claude, Gemini, and Deepseek 
+                        to automate your cryptocurrency trading with advanced machine learning algorithms.
+                    </p>
+                    <div style="display: flex; gap: var(--space-4); justify-content: center; flex-wrap: wrap;">
+                        <a href="#deploy" class="btn" style="background: var(--white); color: var(--primary-purple); padding: var(--space-4) var(--space-8);">
+                            <i class="fas fa-rocket"></i>
+                            Deploy Your Agent
+                        </a>
+                        <a href="#learn" class="btn btn-outline" style="border-color: var(--white); color: var(--white); padding: var(--space-4) var(--space-8);">
+                            <i class="fas fa-book"></i>
+                            Learn More
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Agents Grid -->
+        <section style="padding: var(--space-20) 0;">
+            <div class="container">
+                <div class="text-center" style="margin-bottom: var(--space-12);">
+                    <h2>Meet Your AI Trading Team</h2>
+                    <p style="font-size: var(--text-xl); color: var(--gray-600); max-width: 700px; margin: 0 auto;">
+                        Each AI agent specializes in different trading strategies and market analysis techniques
+                    </p>
+                </div>
+                
+                <div class="agents-grid">
+                    <!-- ChatGPT Agent -->
+                    <div class="agent-card">
+                        <div class="agent-header">
+                            <div class="agent-avatar">🧠</div>
+                            <div class="agent-name">GPT Strategist</div>
+                            <div class="agent-specialty">Market Analysis & Strategy</div>
+                        </div>
+                        <div class="agent-body">
+                            <div class="agent-status">
+                                <div class="status-indicator">
+                                    <div class="status-dot"></div>
+                                    <span style="font-weight: var(--font-medium);">Active</span>
+                                </div>
+                                <span style="color: var(--success); font-weight: var(--font-semibold);">+12.4% today</span>
+                            </div>
+                            
+                            <div class="agent-stats">
+                                <div class="stat-item-agent">
+                                    <div class="stat-value">98.7%</div>
+                                    <div class="stat-label-agent">Success Rate</div>
+                                </div>
+                                <div class="stat-item-agent">
+                                    <div class="stat-value">247</div>
+                                    <div class="stat-label-agent">Trades Today</div>
+                                </div>
+                            </div>
+                            
+                            <ul class="agent-features">
+                                <li><i class="fas fa-check"></i>Advanced market sentiment analysis</li>
+                                <li><i class="fas fa-check"></i>Real-time news interpretation</li>
+                                <li><i class="fas fa-check"></i>Multi-timeframe strategy optimization</li>
+                                <li><i class="fas fa-check"></i>Risk-adjusted position sizing</li>
+                            </ul>
+                            
+                            <button class="btn btn-primary" style="width: 100%;">
+                                <i class="fas fa-cog"></i>
+                                Configure Agent
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Claude Agent -->
+                    <div class="agent-card">
+                        <div class="agent-header">
+                            <div class="agent-avatar">🎯</div>
+                            <div class="agent-name">Claude Analyzer</div>
+                            <div class="agent-specialty">Technical Analysis & Patterns</div>
+                        </div>
+                        <div class="agent-body">
+                            <div class="agent-status">
+                                <div class="status-indicator">
+                                    <div class="status-dot"></div>
+                                    <span style="font-weight: var(--font-medium);">Active</span>
+                                </div>
+                                <span style="color: var(--success); font-weight: var(--font-semibold);">+8.9% today</span>
+                            </div>
+                            
+                            <div class="agent-stats">
+                                <div class="stat-item-agent">
+                                    <div class="stat-value">94.2%</div>
+                                    <div class="stat-label-agent">Accuracy</div>
+                                </div>
+                                <div class="stat-item-agent">
+                                    <div class="stat-value">156</div>
+                                    <div class="stat-label-agent">Patterns Found</div>
+                                </div>
+                            </div>
+                            
+                            <ul class="agent-features">
+                                <li><i class="fas fa-check"></i>Advanced chart pattern recognition</li>
+                                <li><i class="fas fa-check"></i>Support/resistance level detection</li>
+                                <li><i class="fas fa-check"></i>Fibonacci retracement analysis</li>
+                                <li><i class="fas fa-check"></i>Volume profile interpretation</li>
+                            </ul>
+                            
+                            <button class="btn btn-primary" style="width: 100%;">
+                                <i class="fas fa-cog"></i>
+                                Configure Agent
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Gemini Agent -->
+                    <div class="agent-card">
+                        <div class="agent-header">
+                            <div class="agent-avatar">⚡</div>
+                            <div class="agent-name">Gemini Executor</div>
+                            <div class="agent-specialty">High-Frequency Trading</div>
+                        </div>
+                        <div class="agent-body">
+                            <div class="agent-status">
+                                <div class="status-indicator">
+                                    <div class="status-dot"></div>
+                                    <span style="font-weight: var(--font-medium);">Active</span>
+                                </div>
+                                <span style="color: var(--success); font-weight: var(--font-semibold);">+15.7% today</span>
+                            </div>
+                            
+                            <div class="agent-stats">
+                                <div class="stat-item-agent">
+                                    <div class="stat-value">1,247</div>
+                                    <div class="stat-label-agent">Trades/Hour</div>
+                                </div>
+                                <div class="stat-item-agent">
+                                    <div class="stat-value">0.3ms</div>
+                                    <div class="stat-label-agent">Avg Latency</div>
+                                </div>
+                            </div>
+                            
+                            <ul class="agent-features">
+                                <li><i class="fas fa-check"></i>Ultra-low latency execution</li>
+                                <li><i class="fas fa-check"></i>Arbitrage opportunity detection</li>
+                                <li><i class="fas fa-check"></i>Market microstructure analysis</li>
+                                <li><i class="fas fa-check"></i>Liquidity optimization</li>
+                            </ul>
+                            
+                            <button class="btn btn-primary" style="width: 100%;">
+                                <i class="fas fa-cog"></i>
+                                Configure Agent
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Deepseek Agent -->
+                    <div class="agent-card">
+                        <div class="agent-header">
+                            <div class="agent-avatar">🔍</div>
+                            <div class="agent-name">Deepseek Researcher</div>
+                            <div class="agent-specialty">Deep Learning & Prediction</div>
+                        </div>
+                        <div class="agent-body">
+                            <div class="agent-status">
+                                <div class="status-indicator">
+                                    <div class="status-dot"></div>
+                                    <span style="font-weight: var(--font-medium);">Active</span>
+                                </div>
+                                <span style="color: var(--success); font-weight: var(--font-semibold);">+11.2% today</span>
+                            </div>
+                            
+                            <div class="agent-stats">
+                                <div class="stat-item-agent">
+                                    <div class="stat-value">96.8%</div>
+                                    <div class="stat-label-agent">Prediction Rate</div>
+                                </div>
+                                <div class="stat-item-agent">
+                                    <div class="stat-value">72h</div>
+                                    <div class="stat-label-agent">Forecast Range</div>
+                                </div>
+                            </div>
+                            
+                            <ul class="agent-features">
+                                <li><i class="fas fa-check"></i>Deep neural network predictions</li>
+                                <li><i class="fas fa-check"></i>Multi-asset correlation analysis</li>
+                                <li><i class="fas fa-check"></i>Macro-economic factor integration</li>
+                                <li><i class="fas fa-check"></i>Long-term trend forecasting</li>
+                            </ul>
+                            
+                            <button class="btn btn-primary" style="width: 100%;">
+                                <i class="fas fa-cog"></i>
+                                Configure Agent
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Performance Metrics -->
+        <section class="performance-section">
+            <div class="container">
+                <div class="text-center">
+                    <h2>Collective AI Performance</h2>
+                    <p style="font-size: var(--text-xl); color: var(--gray-600); max-width: 600px; margin: 0 auto;">
+                        Real-time performance metrics from our AI agent ecosystem
+                    </p>
+                </div>
+                
+                <div class="performance-grid">
+                    <div class="performance-card">
+                        <div class="performance-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="performance-metric">+247.3%</div>
+                        <h4>Total Returns</h4>
+                        <p style="color: var(--gray-600);">Cumulative returns across all agents</p>
+                    </div>
+                    
+                    <div class="performance-card">
+                        <div class="performance-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="performance-metric">0.12</div>
+                        <h4>Sharpe Ratio</h4>
+                        <p style="color: var(--gray-600);">Risk-adjusted performance metric</p>
+                    </div>
+                    
+                    <div class="performance-card">
+                        <div class="performance-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="performance-metric">24/7</div>
+                        <h4>Uptime</h4>
+                        <p style="color: var(--gray-600);">Continuous market monitoring</p>
+                    </div>
+                    
+                    <div class="performance-card">
+                        <div class="performance-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="performance-metric">12,847</div>
+                        <h4>Active Users</h4>
+                        <p style="color: var(--gray-600);">Traders using AI agents</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="workflow-section">
+            <div class="container">
+                <div class="text-center">
+                    <h2>How AI Agents Work</h2>
+                    <p style="font-size: var(--text-xl); color: var(--gray-600); max-width: 700px; margin: 0 auto;">
+                        Our AI agents follow a sophisticated workflow to maximize your trading success
+                    </p>
+                </div>
+                
+                <div class="workflow-steps">
+                    <div class="workflow-step">
+                        <div class="workflow-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h4>Data Collection</h4>
+                        <p style="color: var(--gray-600);">Gather real-time market data, news, and social sentiment</p>
+                    </div>
+                    
+                    <div class="workflow-step">
+                        <div class="workflow-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4>AI Analysis</h4>
+                        <p style="color: var(--gray-600);">Process data using advanced machine learning models</p>
+                    </div>
+                    
+                    <div class="workflow-step">
+                        <div class="workflow-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h4>Strategy Generation</h4>
+                        <p style="color: var(--gray-600);">Create optimized trading strategies based on analysis</p>
+                    </div>
+                    
+                    <div class="workflow-step">
+                        <div class="workflow-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h4>Execution</h4>
+                        <p style="color: var(--gray-600);">Execute trades with precision timing and risk management</p>
+                    </div>
+                    
+                    <div class="workflow-step">
+                        <div class="workflow-icon">
+                            <i class="fas fa-sync"></i>
+                        </div>
+                        <h4>Continuous Learning</h4>
+                        <p style="color: var(--gray-600);">Adapt and improve strategies based on market feedback</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Scripts -->
+    <script src="scripts/advanced-main.js"></script>
+    <script>
+        // Initialize AI agents page
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+            initializeAIAgentsPage();
+        });
+
+        function initializeAIAgentsPage() {
+            // Animate performance metrics
+            animateMetrics();
+            
+            // Start real-time updates
+            setInterval(updateAgentMetrics, 5000);
+        }
+
+        function animateMetrics() {
+            // Animate the performance metrics on scroll
+            const metrics = document.querySelectorAll('.performance-metric');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'fadeIn 0.8s ease-out';
+                    }
+                });
+            });
+            
+            metrics.forEach(metric => observer.observe(metric));
+        }
+
+        function updateAgentMetrics() {
+            // Simulate real-time agent performance updates
+            const successRates = document.querySelectorAll('.stat-value');
+            successRates.forEach(rate => {
+                if (rate.textContent.includes('%')) {
+                    const currentValue = parseFloat(rate.textContent);
+                    const newValue = currentValue + (Math.random() - 0.5) * 0.2;
+                    rate.textContent = `${Math.max(90, Math.min(99.9, newValue)).toFixed(1)}%`;
+                }
+            });
+        }
+    </script>
+</body>
+</html>

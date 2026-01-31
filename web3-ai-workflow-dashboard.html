@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💎 Kontour Coin - Web3 AI Workflow Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-right: 15px;
+            color: #667eea;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .metric:last-child {
+            border-bottom: none;
+        }
+
+        .metric-label {
+            font-weight: 500;
+            color: #666;
+        }
+
+        .metric-value {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .workflows-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #333;
+            border: 1px solid #dee2e6;
+        }
+
+        .btn-secondary:hover {
+            background: #e9ecef;
+        }
+
+        .workflow-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid #dee2e6;
+            transition: all 0.3s ease;
+        }
+
+        .workflow-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        .workflow-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .workflow-title {
+            font-weight: 600;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .workflow-status {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-processing {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .status-completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-failed {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .workflow-details {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .workflow-steps {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+
+        .step {
+            width: 20px;
+            height: 4px;
+            border-radius: 2px;
+            background: #dee2e6;
+        }
+
+        .step.completed {
+            background: #28a745;
+        }
+
+        .step.active {
+            background: #ffc107;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .transactions-panel {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .transaction-item {
+            padding: 15px;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            background: white;
+        }
+
+        .transaction-hash {
+            font-family: monospace;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .network-badge {
+            display: inline-block;
+            padding: 2px 6px;
+            background: #e9ecef;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+        }
+
+        .controls-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            font-size: 1rem;
+            background: white;
+        }
+
+        .navigation {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: background 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e9ecef;
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="navigation">
+            <a href="index.html" class="nav-link">🏠 Home</a>
+            <a href="ai-agent-dashboard.html" class="nav-link">🤖 AI Agents</a>
+            <a href="demo-dashboard.html" class="nav-link">📊 Dashboard</a>
+            <a href="http://localhost:8090" class="nav-link">🌐 Web3 AI API</a>
+        </div>
+
+        <div class="header">
+            <h1>🌐 Web3 AI Workflow Dashboard</h1>
+            <p>Autonomous blockchain workflows powered by AI agents</p>
+        </div>
+
+        <!-- System Metrics -->
+        <div class="dashboard-grid">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-project-diagram card-icon"></i>
+                    <div class="card-title">Active Workflows</div>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Total Workflows</span>
+                    <span class="metric-value" id="total-workflows">0</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Processing</span>
+                    <span class="metric-value" id="processing-workflows">0</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Completed</span>
+                    <span class="metric-value" id="completed-workflows">0</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-exchange-alt card-icon"></i>
+                    <div class="card-title">Transactions</div>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Total Transactions</span>
+                    <span class="metric-value" id="total-transactions">0</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Success Rate</span>
+                    <span class="metric-value" id="success-rate">0%</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Volume (24h)</span>
+                    <span class="metric-value" id="volume-24h">0 KTR</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-brain card-icon"></i>
+                    <div class="card-title">AI Decisions</div>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Total Decisions</span>
+                    <span class="metric-value" id="total-decisions">0</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Avg Confidence</span>
+                    <span class="metric-value" id="avg-confidence">0%</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Risk Score</span>
+                    <span class="metric-value" id="avg-risk">0%</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-network-wired card-icon"></i>
+                    <div class="card-title">Networks</div>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Kontour Mainnet</span>
+                    <span class="metric-value" id="kontour-status">🟢</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Ethereum</span>
+                    <span class="metric-value" id="ethereum-status">🟢</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Polygon</span>
+                    <span class="metric-value" id="polygon-status">🟢</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <!-- Workflows Section -->
+            <div class="workflows-section">
+                <div class="section-header">
+                    <h2 class="section-title">AI Workflows</h2>
+                    <div>
+                        <button class="btn btn-secondary" onclick="refreshData()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                        <button class="btn btn-primary" onclick="showCreateWorkflow()">
+                            <i class="fas fa-plus"></i> Create Workflow
+                        </button>
+                    </div>
+                </div>
+                <div id="workflows-container">
+                    <!-- Workflows will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <!-- Recent Transactions -->
+                <div class="transactions-panel">
+                    <h3>Recent Transactions</h3>
+                    <div id="transactions-container">
+                        <!-- Transactions will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Workflow Controls -->
+                <div class="controls-section">
+                    <h3>Create Workflow</h3>
+                    <div class="form-group">
+                        <label class="form-label">Workflow Type</label>
+                        <select class="form-select" id="workflow-type">
+                            <option value="ai_trading">AI Trading</option>
+                            <option value="cross_chain_arbitrage">Cross-Chain Arbitrage</option>
+                            <option value="defi_yield_farming">DeFi Yield Farming</option>
+                            <option value="nft_minting">NFT Minting</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">AI Agent IDs</label>
+                        <input type="text" class="form-input" id="agent-ids" placeholder="agent1,agent2">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Networks</label>
+                        <select class="form-select" id="networks" multiple>
+                            <option value="kontour_mainnet">Kontour Mainnet</option>
+                            <option value="ethereum">Ethereum</option>
+                            <option value="polygon">Polygon</option>
+                            <option value="solana">Solana</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" onclick="createWorkflow()">
+                        <i class="fas fa-plus"></i> Create Workflow
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const WEB3_AI_SERVICE_URL = 'http://localhost:8090';
+        let workflows = [];
+        let transactions = [];
+        let aiDecisions = [];
+
+        // Load data on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadData();
+            
+            // Refresh data every 10 seconds
+            setInterval(loadData, 10000);
+        });
+
+        async function loadData() {
+            try {
+                // Load workflows
+                const workflowsResponse = await fetch(`${WEB3_AI_SERVICE_URL}/workflows`);
+                const workflowsData = await workflowsResponse.json();
+                workflows = workflowsData.workflows;
+                
+                // Load transactions
+                const transactionsResponse = await fetch(`${WEB3_AI_SERVICE_URL}/transactions`);
+                const transactionsData = await transactionsResponse.json();
+                transactions = transactionsData.transactions;
+                
+                // Load AI decisions
+                const decisionsResponse = await fetch(`${WEB3_AI_SERVICE_URL}/ai-decisions`);
+                const decisionsData = await decisionsResponse.json();
+                aiDecisions = decisionsData.decisions;
+                
+                updateMetrics();
+                displayWorkflows();
+                displayTransactions();
+                
+            } catch (error) {
+                console.error('Error loading data:', error);
+                document.getElementById('workflows-container').innerHTML = 
+                    '<p style="text-align: center; color: #666;">Failed to load data. Make sure the Web3 AI Service is running.</p>';
+            }
+        }
+
+        function updateMetrics() {
+            // Workflow metrics
+            document.getElementById('total-workflows').textContent = workflows.length;
+            document.getElementById('processing-workflows').textContent = 
+                workflows.filter(w => w.status === 'processing').length;
+            document.getElementById('completed-workflows').textContent = 
+                workflows.filter(w => w.status === 'completed').length;
+            
+            // Transaction metrics
+            document.getElementById('total-transactions').textContent = transactions.length;
+            const successRate = transactions.length > 0 ? 
+                (transactions.filter(t => t.status === 'completed').length / transactions.length * 100).toFixed(1) : 0;
+            document.getElementById('success-rate').textContent = successRate + '%';
+            
+            const totalVolume = transactions.reduce((sum, tx) => sum + tx.amount, 0);
+            document.getElementById('volume-24h').textContent = totalVolume.toFixed(2) + ' KTR';
+            
+            // AI decision metrics
+            document.getElementById('total-decisions').textContent = aiDecisions.length;
+            const avgConfidence = aiDecisions.length > 0 ? 
+                (aiDecisions.reduce((sum, d) => sum + d.confidence, 0) / aiDecisions.length * 100).toFixed(1) : 0;
+            document.getElementById('avg-confidence').textContent = avgConfidence + '%';
+            
+            const avgRisk = aiDecisions.length > 0 ? 
+                (aiDecisions.reduce((sum, d) => sum + d.risk_score, 0) / aiDecisions.length * 100).toFixed(1) : 0;
+            document.getElementById('avg-risk').textContent = avgRisk + '%';
+        }
+
+        function displayWorkflows() {
+            const container = document.getElementById('workflows-container');
+            
+            if (workflows.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #666;">No workflows found. Create your first workflow!</p>';
+                return;
+            }
+
+            container.innerHTML = workflows.map(workflow => `
+                <div class="workflow-card">
+                    <div class="workflow-header">
+                        <div class="workflow-title">
+                            <i class="fas fa-${getWorkflowIcon(workflow.workflow_type)}"></i>
+                            ${workflow.workflow_type.replace('_', ' ').toUpperCase()}
+                        </div>
+                        <div class="workflow-status status-${workflow.status}">${workflow.status}</div>
+                    </div>
+                    <div class="workflow-details">
+                        <div>ID: ${workflow.workflow_id.substring(0, 8)}...</div>
+                        <div>Networks: ${workflow.blockchain_networks.join(', ')}</div>
+                        <div>AI Agents: ${workflow.ai_agent_ids.length}</div>
+                    </div>
+                    <div class="workflow-steps">
+                        ${Array.from({length: 5}, (_, i) => 
+                            `<div class="step ${i < workflow.steps.length ? 'completed' : ''}"></div>`
+                        ).join('')}
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${getWorkflowProgress(workflow)}%"></div>
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <button class="btn btn-secondary" onclick="executeWorkflow('${workflow.workflow_id}')" 
+                                ${workflow.status === 'processing' ? 'disabled' : ''}>
+                            <i class="fas fa-play"></i> Execute
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function displayTransactions() {
+            const container = document.getElementById('transactions-container');
+            const recentTransactions = transactions.slice(0, 5);
+            
+            if (recentTransactions.length === 0) {
+                container.innerHTML = '<p style="color: #666;">No transactions yet</p>';
+                return;
+            }
+
+            container.innerHTML = recentTransactions.map(tx => `
+                <div class="transaction-item">
+                    <div class="transaction-hash">${tx.tx_hash.substring(0, 10)}...</div>
+                    <div>
+                        <span class="network-badge">${tx.network}</span>
+                        ${tx.amount} KTR
+                    </div>
+                    <div style="font-size: 0.8rem; color: #666; margin-top: 5px;">
+                        ${tx.quantum_secured ? '🔒 Quantum Secured' : ''}
+                        ${tx.ai_agent_id ? '🤖 AI Driven' : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getWorkflowIcon(type) {
+            const icons = {
+                'ai_trading': 'chart-line',
+                'cross_chain_arbitrage': 'exchange-alt',
+                'defi_yield_farming': 'seedling',
+                'nft_minting': 'palette'
+            };
+            return icons[type] || 'cog';
+        }
+
+        function getWorkflowProgress(workflow) {
+            if (workflow.status === 'completed') return 100;
+            if (workflow.status === 'failed') return 0;
+            if (workflow.status === 'processing') return 50;
+            return 0;
+        }
+
+        async function createWorkflow() {
+            const workflowType = document.getElementById('workflow-type').value;
+            const agentIds = document.getElementById('agent-ids').value.split(',').map(id => id.trim()).filter(id => id);
+            const networks = Array.from(document.getElementById('networks').selectedOptions).map(option => option.value);
+
+            if (agentIds.length === 0) {
+                alert('Please enter at least one AI agent ID');
+                return;
+            }
+
+            if (networks.length === 0) {
+                alert('Please select at least one network');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${WEB3_AI_SERVICE_URL}/ai-workflow`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        workflow_type: workflowType,
+                        ai_agent_ids: agentIds,
+                        blockchain_networks: networks,
+                        parameters: {},
+                        auto_execute: false
+                    }),
+                });
+
+                if (response.ok) {
+                    document.getElementById('agent-ids').value = '';
+                    document.getElementById('networks').selectedIndex = -1;
+                    loadData();
+                    alert('Workflow created successfully!');
+                } else {
+                    alert('Failed to create workflow');
+                }
+            } catch (error) {
+                console.error('Error creating workflow:', error);
+                alert('Error creating workflow');
+            }
+        }
+
+        async function executeWorkflow(workflowId) {
+            try {
+                const response = await fetch(`${WEB3_AI_SERVICE_URL}/workflows/${workflowId}/execute`, {
+                    method: 'POST',
+                });
+
+                if (response.ok) {
+                    loadData();
+                    alert('Workflow execution started!');
+                } else {
+                    alert('Failed to execute workflow');
+                }
+            } catch (error) {
+                console.error('Error executing workflow:', error);
+                alert('Error executing workflow');
+            }
+        }
+
+        function refreshData() {
+            loadData();
+        }
+
+        function showCreateWorkflow() {
+            document.getElementById('workflow-type').focus();
+        }
+    </script>
+</body>
+</html>

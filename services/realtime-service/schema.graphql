@@ -1,0 +1,132 @@
+type Query {
+  # Get current service status
+  status: ServiceStatus!
+  
+  # Get available channels
+  channels: [String!]!
+}
+
+type Mutation {
+  # Publish a message to a channel
+  publishMessage(input: PublishMessageInput!): PublishResult!
+}
+
+type Subscription {
+  # Subscribe to messages on a specific channel
+  messageReceived(channel: String!): Message!
+  
+  # Subscribe to blockchain events
+  blockchainEvent(type: BlockchainEventType): BlockchainEvent!
+  
+  # Subscribe to AI model training progress
+  aiModelProgress(modelId: ID): AIModelProgress!
+  
+  # Subscribe to quantum computing results
+  quantumResult(jobId: ID): QuantumResult!
+  
+  # Subscribe to genomic data processing updates
+  genomicProcessingUpdate(processId: ID): GenomicProcessingUpdate!
+}
+
+# Input for publishing a message
+input PublishMessageInput {
+  channel: String!
+  event: String!
+  data: JSON!
+}
+
+# Result of publishing a message
+type PublishResult {
+  success: Boolean!
+  sentCount: Int!
+  timestamp: String!
+}
+
+# Service status information
+type ServiceStatus {
+  name: String!
+  version: String!
+  connections: Int!
+  channels: [String!]!
+  uptime: Float!
+}
+
+# Message received on a channel
+type Message {
+  channel: String!
+  event: String!
+  data: JSON!
+  timestamp: String!
+}
+
+# Blockchain event types
+enum BlockchainEventType {
+  TRANSACTION
+  BLOCK
+  CONTRACT_EVENT
+  WALLET_UPDATE
+}
+
+# Blockchain event
+type BlockchainEvent {
+  type: BlockchainEventType!
+  transactionHash: String
+  blockNumber: Int
+  contractAddress: String
+  eventName: String
+  returnValues: JSON
+  timestamp: String!
+}
+
+# AI model training progress
+type AIModelProgress {
+  modelId: ID!
+  modelName: String!
+  currentEpoch: Int!
+  totalEpochs: Int!
+  accuracy: Float
+  loss: Float
+  eta: Int
+  timestamp: String!
+}
+
+# Quantum computing result
+type QuantumResult {
+  jobId: ID!
+  status: QuantumJobStatus!
+  result: JSON
+  errorRate: Float
+  executionTime: Int
+  timestamp: String!
+}
+
+# Quantum job status
+enum QuantumJobStatus {
+  QUEUED
+  RUNNING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+# Genomic data processing update
+type GenomicProcessingUpdate {
+  processId: ID!
+  status: GenomicProcessingStatus!
+  progress: Float!
+  currentStage: String
+  resultsAvailable: Boolean!
+  timestamp: String!
+}
+
+# Genomic processing status
+enum GenomicProcessingStatus {
+  INITIALIZING
+  PROCESSING
+  ANALYZING
+  COMPLETED
+  FAILED
+}
+
+# JSON scalar type for arbitrary data
+scalar JSON

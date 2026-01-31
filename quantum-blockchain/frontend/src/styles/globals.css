@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gray-900 text-gray-100;
+  }
+  
+  button {
+    @apply transition-colors duration-200;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-gray-800 rounded-xl p-6;
+  }
+  
+  .heading-1 {
+    @apply text-4xl font-bold mb-8;
+  }
+
+  .heading-2 {
+    @apply text-2xl font-semibold mb-4;
+  }
+}

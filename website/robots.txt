@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.kontourcoin.com/sitemap.xml
+
+# Kontour Coin - AI-Powered Cryptocurrency Platform

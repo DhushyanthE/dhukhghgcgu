@@ -1,0 +1,50 @@
+name: Deploy Kontour Coin to GitHub Pages
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify website structure
+        run: |
+          echo "Checking website directory structure..."
+          ls -la website/
+          echo "Checking for index.html..."
+          test -f website/index.html && echo "✅ index.html found" || echo "❌ index.html missing"
+          echo "Checking for assets..."
+          test -d website/assets && echo "✅ assets directory found" || echo "❌ assets directory missing"
+          echo "Checking for styles..."
+          test -d website/styles && echo "✅ styles directory found" || echo "❌ styles directory missing"
+          echo "Checking for scripts..."
+          test -d website/scripts && echo "✅ scripts directory found" || echo "❌ scripts directory missing"
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './website'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

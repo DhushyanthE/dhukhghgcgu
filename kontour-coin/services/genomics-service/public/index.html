@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Genomics Service Test Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    h1 {
+      color: #333;
+    }
+    .card {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    button {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 16px;
+      margin: 4px 2px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    button:disabled {
+      background-color: #cccccc;
+      cursor: not-allowed;
+    }
+    input[type="file"], input[type="text"], textarea {
+      padding: 8px;
+      margin: 8px 0;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      width: 100%;
+    }
+    .record-item {
+      padding: 15px;
+      margin-bottom: 15px;
+      background-color: #f9f9f9;
+      border-radius: 4px;
+      border-left: 4px solid #4CAF50;
+    }
+    .record-item.verified {
+      border-left-color: #2196F3;
+    }
+    .record-item h3 {
+      margin-top: 0;
+    }
+    .hash {
+      font-family: monospace;
+      word-break: break-all;
+      background-color: #eee;
+      padding: 5px;
+      border-radius: 4px;
+    }
+    .verify-btn {
+      background-color: #2196F3;
+    }
+    .verified-badge {
+      display: inline-block;
+      background-color: #2196F3;
+      color: white;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+      margin-left: 10px;
+    }
+    .tx-info {
+      background-color: #e8f5e9;
+      padding: 10px;
+      border-radius: 4px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Genomics Service Test Page</h1>
+  
+  <div class="card">
+    <h2>Upload Genomic Data</h2>
+    <p>Upload a genomic file to compute its hash and store it for verification.</p>
+    
+    <form id="upload-form">
+      <div>
+        <label for="file">Genomic File:</label>
+        <input type="file" id="file" required>
+      </div>
+      
+      <div>
+        <label for="metadata">Metadata (JSON):</label>
+        <textarea id="metadata" rows="4" placeholder="{&quot;species&quot;: &quot;human&quot;, &quot;sampleId&quot;: &quot;12345&quot;, &quot;sequencer&quot;: &quot;Illumina&quot;}"></textarea>
+      </div>
+      
+      <button type="submit" id="upload-btn">Upload & Hash</button>
+    </form>
+  </div>
+  
+  <div class="card">
+    <h2>Genomic Records</h2>
+    <div id="records-container"></div>
+  </div>
+
+  <script>
+    // DOM elements
+    const uploadForm = document.getElementById('upload-form');
+    const uploadBtn = document.getElementById('upload-btn');
+    const fileInput = document.getElementById('file');
+    const metadataInput = document.getElementById('metadata');
+    const recordsContainer = document.getElementById('records-container');
+    
+    // Load existing records
+    async function loadRecords() {
+      try {
+        const response = await fetch('/genomics/records');
+        const records = await response.json();
+        
+        recordsContainer.innerHTML = '';
+        
+        if (records.length === 0) {
+          recordsContainer.innerHTML = '<p>No records found. Upload a genomic file to get started.</p>';
+          return;
+        }
+        
+        records.forEach(record => {
+          displayRecord(record);
+        });
+      } catch (error) {
+        console.error('Error loading records:', error);
+        recordsContainer.innerHTML = '<p>Error loading records. Please try again.</p>';
+      }
+    }
+    
+    // Display a record
+    function displayRecord(record) {
+      const recordDiv = document.createElement('div');
+      recordDiv.className = `record-item ${record.verified ? 'verified' : ''}`;
+      recordDiv.id = `record-${record.id}`;
+      
+      const date = new Date(record.timestamp).toLocaleString();
+      
+      let verifyButton = '';
+      if (!record.verified) {
+        verifyButton = `<button class="verify-btn" onclick="verifyRecord('${record.id}')">Verify on Blockchain</button>`;
+      }
+      
+      let blockchainInfo = '';
+      if (record.verified && record.blockchainTx) {
+        const verifyDate = new Date(record.verificationTimestamp).toLocaleString();
+        blockchainInfo = `
+          <div class="tx-info">
+            <h4>Blockchain Verification</h4>
+            <p><strong>Transaction Hash:</strong> <span class="hash">${record.blockchainTx.txHash}</span></p>
+            <p><strong>Block Number:</strong> ${record.blockchainTx.blockNumber}</p>
+            <p><strong>Verified at:</strong> ${verifyDate}</p>
+          </div>
+        `;
+      }
+      
+      recordDiv.innerHTML = `
+        <h3>
+          ${record.filename}
+          ${record.verified ? '<span class="verified-badge">Verified</span>' : ''}
+        </h3>
+        <p><strong>Size:</strong> ${formatFileSize(record.size)}</p>
+        <p><strong>Uploaded:</strong> ${date}</p>
+        <p><strong>Hash:</strong> <span class="hash">${record.hash}</span></p>
+        <p><strong>Metadata:</strong> <pre>${JSON.stringify(record.metadata, null, 2)}</pre></p>
+        ${blockchainInfo}
+        ${verifyButton}
+      `;
+      
+      recordsContainer.appendChild(recordDiv);
+    }
+    
+    // Format file size
+    function formatFileSize(bytes) {
+      if (bytes < 1024) return bytes + ' bytes';
+      else if (bytes < 1048576) return (bytes / 1024).toFixed(2) + ' KB';
+      else return (bytes / 1048576).toFixed(2) + ' MB';
+    }
+    
+    // Handle form submission
+    uploadForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      if (!fileInput.files[0]) {
+        alert('Please select a file to upload');
+        return;
+      }
+      
+      const formData = new FormData();
+      formData.append('file', fileInput.files[0]);
+      
+      // Add metadata if provided
+      if (metadataInput.value.trim()) {
+        try {
+          // Validate JSON
+          JSON.parse(metadataInput.value);
+          formData.append('metadata', metadataInput.value);
+        } catch (error) {
+          alert('Invalid JSON in metadata field');
+          return;
+        }
+      }
+      
+      try {
+        uploadBtn.disabled = true;
+        uploadBtn.textContent = 'Uploading...';
+        
+        const response = await fetch('/genomics/hash', {
+          method: 'POST',
+          body: formData
+        });
+        
+        if (!response.ok) {
+          throw new Error('Upload failed');
+        }
+        
+        const record = await response.json();
+        console.log('Upload successful:', record);
+        
+        // Reset form
+        uploadForm.reset();
+        
+        // Reload records
+        loadRecords();
+      } catch (error) {
+        console.error('Error uploading file:', error);
+        alert('Error uploading file. See console for details.');
+      } finally {
+        uploadBtn.disabled = false;
+        uploadBtn.textContent = 'Upload & Hash';
+      }
+    });
+    
+    // Verify a record
+    window.verifyRecord = async (id) => {
+      try {
+        const verifyBtn = document.querySelector(`#record-${id} .verify-btn`);
+        verifyBtn.disabled = true;
+        verifyBtn.textContent = 'Verifying...';
+        
+        const response = await fetch(`/genomics/verify/${id}`, {
+          method: 'POST'
+        });
+        
+        if (!response.ok) {
+          throw new Error('Verification failed');
+        }
+        
+        const record = await response.json();
+        console.log('Verification successful:', record);
+        
+        // Update the record display
+        const recordDiv = document.getElementById(`record-${id}`);
+        if (recordDiv) {
+          recordsContainer.removeChild(recordDiv);
+          displayRecord(record);
+        }
+      } catch (error) {
+        console.error('Error verifying record:', error);
+        alert('Error verifying record. See console for details.');
+        
+        // Reset button
+        const verifyBtn = document.querySelector(`#record-${id} .verify-btn`);
+        if (verifyBtn) {
+          verifyBtn.disabled = false;
+          verifyBtn.textContent = 'Verify on Blockchain';
+        }
+      }
+    };
+    
+    // Load records on page load
+    loadRecords();
+  </script>
+</body>
+</html>
